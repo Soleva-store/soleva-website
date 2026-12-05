@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLEVA | Premium Sneakers</title>
+<meta name="description" content="SOLEVA - Discover your next favorite sneakers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#090909;
+  --white:#fff;
+  --gray:#999;
+  --light:#f5f5f5;
+  --accent:#b9a58a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',sans-serif;
+  background:#fff;color:#111;
+}
+button{font-family:inherit;cursor:pointer}
+header{
+  background:var(--black);color:white;
+  padding:18px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:29px;font-weight:800;letter-spacing:5px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:13px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-actions button{
+  background:transparent;color:white;
+  border:1px solid #444;padding:9px 13px;
+  border-radius:5px;
+}
+.hero{
+  min-height:570px;background:#111;
+  color:white;display:flex;align-items:center;
+  padding:70px 9%;
+  position:relative;overflow:hidden;
+}
+.hero-content{max-width:520px;z-index:1}
+.hero small{letter-spacing:5px;color:#c5b49a}
+.hero h1{font-size:65px;line-height:1.2;margin:20px 0}
+.hero p{color:#bbb;line-height:2;margin-bottom:25px}
+.primary-btn{
+  background:white;color:black;border:0;
+  padding:14px 30px;font-weight:700;
+}
+.hero img{
+  position:absolute;right:48%;width:49%;
+  height:100%;object-fit:contain;
+  opacity:.8;
+}
+.section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;letter-spacing:2px}
+.section-title p{color:#888;margin-top:8px;font-size:13px}
+.categories{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.category{
+  background:#111;color:white;text-align:center;
+  padding:35px 10px;cursor:pointer;
+  transition:.3s;
+}
+.category:hover{background:#333}
+.category h3{font-size:21px}
+.category p{font-size:12px;color:#bbb;margin-top:8px}
+.toolbar{
+  display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:25px;
+}
+.toolbar input,.toolbar select{
+  padding:12px;border:1px solid #ddd;
+  background:white;font-family:inherit;
+}
+.toolbar input{flex:1;min-width:180px}
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product{cursor:pointer}
+.product-image{
+  background:#f3f3f3;height:250px;
+  overflow:hidden;position:relative;
+}
+.product-image img{
+  width:100%;height:100%;object-fit:cover;
+  transition:.4s;
+}
+.product:hover img{transform:scale(1.06)}
+.tag{
+  position:absolute;top:12px;right:12px;
+  background:#111;color:white;
+  font-size:10px;padding:5px 10px;
+}
+.product-info{padding:12px 2px}
+.brand{color:#888;font-size:11px;letter-spacing:1px}
+.product-info h3{font-size:15px;margin:5px 0}
+.price{font-weight:700}
+.product-info button{
+  width:100%;padding:10px;margin-top:12px;
+  background:#111;color:white;border:0;
+}
+.product-info button:hover{background:#444}
+.sizes{display:flex;gap:8px;margin-top:10px}
+.size{
+  border:1px solid #ddd;padding:5px 9px;
+  font-size:11px;background:white;
+}
+.size.selected{background:#111;color:white}
+.promo{
+  background:#111;color:white;text-align:center;
+  padding:65px 20px;
+}
+.promo h2{font-size:32px}
+.promo p{color:#bbb;margin:10px}
+footer{
+  background:#090909;color:white;
+  padding:45px 7%;text-align:center;
+}
+footer .logo{margin-bottom:12px}
+footer p{color:#999;font-size:12px;line-height:2}
+.cart-panel{
+  position:fixed;top:0;left:-400px;
+  width:min(370px,90%);height:100vh;
+  background:white;z-index:30;
+  padding:25px;box-shadow:0 0 30px #0002;
+  transition:.3s;overflow:auto;
+}
+.cart-panel.open{left:0}
+.cart-head{display:flex;justify-content:space-between}
+.cart-item{
+  display:flex;gap:12px;align-items:center;
+  border-bottom:1px solid #eee;padding:15px 0;
+}
+.cart-item img{width:65px;height:65px;object-fit:cover}
+.cart-item button{border:0;background:none;color:#a00}
+.cart-total{font-weight:700;margin:20px 0}
+.checkout{
+  width:100%;padding:13px;background:#111;
+  color:white;border:0;
+}
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:#0008;z-index:20;
+}
+.overlay.show{display:block}
+@media(max-width:850px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .hero{min-height:450px}
+  .hero h1{font-size:43px}
+  .hero img{right:35%;width:65%;opacity:.4}
+  nav{gap:10px}
+}
+@media(max-width:520px){
+  header{padding:14px 4%}
+  .logo{font-size:23px}
+  nav a{font-size:10px}
+  .header-actions button{padding:7px}
+  .hero{padding:50px 7%;min-height:420px}
+  .hero h1{font-size:40px}
+  .categories{grid-template-columns:1fr}
+  .products{gap:12px}
+  .product-image{height:180px}
+  .section{padding:45px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SOLEVA.</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#products">المنتجات</a>
+  </nav>
+  <div class="header-actions">
+    <button onclick="toggleLanguage()">EN / AR</button>
+    <button onclick="openCart()">🛍 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>THE NEXT STEP</small>
+    <h1>WALK YOUR<br>OWN WAY.</h1>
+    <p>اكتشف عالم الأحذية الرياضية مع SOLEVA.<br>
+    ستايل مختلف. تفاصيل مميزة. وشخصية خاصة بيك.</p>
+    <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      اكتشف المجموعة
+    </button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900" alt="SOLEVA sneaker">
+</section>
+
+<section class="section" id="categories">
+  <div class="section-title">
+    <h2>SHOP BY CATEGORY</h2>
+    <p>اختار مجموعتك المفضلة</p>
+  </div>
+  <div class="categories">
+    <div class="category" onclick="filterGender('Men')">
+      <h3>MEN</h3><p>رجالي</p>
+    </div>
+    <div class="category" onclick="filterGender('Women')">
+      <h3>WOMEN</h3><p>حريمي</p>
+    </div>
+    <div class="category" onclick="filterGender('All')">
+      <h3>ALL COLLECTION</h3><p>كل المنتجات</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-title">
+    <h2>THE COLLECTION</h2>
+    <p>Find your next favorite pair.</p>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" placeholder="ابحث عن البراند أو المنتج..." oninput="renderProducts()">
+    <select id="brandFilter" onchange="renderProducts()">
+      <option value="All">كل البراندات</option>
+      <option>Nike</option>
+      <option>Adidas</option>
+      <option>Balenciaga</option>
+      <option>ASICS</option>
+      <option>New Balance</option>
+      <option>Timberland</option>
+    </select>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="promo">
+  <h2>YOUR STYLE. YOUR SOLEVA.</h2>
+  <p>Step into something different.</p>
+</section>
+
+<footer>
+  <div class="logo">SOLEVA.</div>
+  <p>Premium Sneakers Store</p>
+  <p>© 2026 SOLEVA. All Rights Reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cart">
+  <div class="cart-head">
+    <h2>سلة المشتريات</h2>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">الإجمالي: 0 EGP</div>
+  <button class="checkout" onclick="checkout()">إتمام الطلب</button>
+</div>
+
+<script>
+const products = [
+  {id:1,name:"Air Max Style",brand:"Nike",price:2500,gender:"Men",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+  {id:2,name:"Classic Street",brand:"Adidas",price:2200,gender:"Men",image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"},
+  {id:3,name:"Urban Runner",brand:"ASICS",price:2800,gender:"Women",image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600"},
+  {id:4,name:"Premium Street",brand:"Balenciaga",price:3500,gender:"Women",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=600"},
+  {id:5,name:"Classic Runner",brand:"New Balance",price:2600,gender:"Men",image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"},
+  {id:6,name:"Outdoor Style",brand:"Timberland",price:3200,gender:"Men",image:"https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"}
+];
+
+let cart = [];
+let genderFilter = "All";
+let language = "ar";
+
+function renderProducts(){
+  const search = document.getElementById("search").value.toLowerCase();
+  const brand = document.getElementById("brandFilter").value;
+  const filtered = products.filter(p =>
+    (genderFilter === "All" || p.gender === genderFilter) &&
+    (brand === "All" || p.brand === brand) &&
+    (p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search))
+  );
+
+  document.getElementById("productList").innerHTML = filtered.map(p => `
+    <div class="product">
+      <div class="product-image">
+        <span class="tag">${p.brand}</span>
+        <img src="${p.image}" alt="${p.name}">
+      </div>
+      <div class="product-info">
+        <span class="brand">${p.brand.toUpperCase()}</span>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price.toLocaleString()} EGP</div>
+        <div class="sizes">
+          ${[40,41,42,43,44,45].map(s=>`
+            <button class="size" onclick="selectSize(${p.id},${s},this)">${s}</button>
+          `).join("")}
+        </div>
+        <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+let selectedSizes = {};
+
+function selectSize(id,size,button){
+  selectedSizes[id]=size;
+  button.parentElement.querySelectorAll(".size").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");
+}
+
+function addToCart(id){
+  const size = selectedSizes[id];
+  if(!size){
+    alert("من فضلك اختار المقاس الأول");
+    return;
+  }
+  const product = products.find(p=>p.id===id);
+  cart.push({...product,size});
+  updateCart();
+  alert("تمت إضافة المنتج إلى السلة");
+}
+
+function updateCart(){
+  document.getElementById("cartCount").innerText=cart.length;
+  document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`
+    <div class="cart-item">
+      <img src="${p.image}">
+      <div>
+        <strong>${p.name}</strong>
+        <p>المقاس: ${p.size}</p>
+        <p>${p.price.toLocaleString()} EGP</p>
+        <button onclick="removeItem(${i})">حذف</button>
+      </div>
+    </div>
+  `).join("");
+  const total=cart.reduce((sum,p)=>sum+p.price,0);
+  document.getElementById("cartTotal").innerText="الإجمالي: "+total.toLocaleString()+" EGP";
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function openCart(){
+  document.getElementById("cart").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+  document.getElementById("cart").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function checkout(){
+  if(!cart.length){
+    alert("السلة فارغة");
+    return;
+  }
+  const details=cart.map(p=>`${p.name} - Size ${p.size} - ${p.price} EGP`).join("\n");
+  const total=cart.reduce((sum,p)=>sum+p.price,0);
+  const message=`Hello SOLEVA, I want to place an order:\n${details}\nTotal: ${total} EGP`;
+  alert("تم تجهيز تفاصيل طلبك:\n\n"+message+"\n\nالخطوة التالية هي ربط الطلبات بواتساب وقاعدة البيانات.");
+}
+
+function filterGender(gender){
+  genderFilter=gender;
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleLanguage(){
+  alert("هنكمل إعداد النسخة الإنجليزية بالكامل في المرحلة التالية.");
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
