@@ -108,8 +108,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  const f=Object.fromEntries(new FormData(e.target));
  const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return {product_id:x.id,name:p?.name,brand:p?.brand,size:x.size,quantity:x.qty,unit_price:p?.price}});
  const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);
- const {error}=await db.from('orders').insert({customer_name:f.name,phone:f.phone,address:f.address,city:f.city,payment_method:'cash_on_delivery',items,total,status:'new'});
- if(error){console.error(error);toast('Order could not be submitted. Please try again.');return}
+ 
  const whatsappText=buildWhatsAppOrder(f,items,total);
  const whatsappUrl=`https://wa.me/${SOLEVA_WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
  cart=[];updateCart();closeModal('checkoutModal');e.target.reset();
