@@ -1,389 +1,74 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOLEVA | Premium Sneakers</title>
-<meta name="description" content="SOLEVA - Discover your next favorite sneakers.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111">
+<title>SOLEVA — The Art of Every Step</title>
+<meta name="description" content="Discover the SOLEVA sneaker edit. Premium streetwear, curated sneakers, and everyday icons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --black:#090909;
-  --white:#fff;
-  --gray:#999;
-  --light:#f5f5f5;
-  --accent:#b9a58a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:'Cairo',sans-serif;
-  background:#fff;color:#111;
-}
-button{font-family:inherit;cursor:pointer}
-header{
-  background:var(--black);color:white;
-  padding:18px 6%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;
-  position:sticky;top:0;z-index:10;
-}
-.logo{font-size:29px;font-weight:800;letter-spacing:5px}
-nav{display:flex;gap:24px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:13px}
-.header-actions{display:flex;gap:10px;align-items:center}
-.header-actions button{
-  background:transparent;color:white;
-  border:1px solid #444;padding:9px 13px;
-  border-radius:5px;
-}
-.hero{
-  min-height:570px;background:#111;
-  color:white;display:flex;align-items:center;
-  padding:70px 9%;
-  position:relative;overflow:hidden;
-}
-.hero-content{max-width:520px;z-index:1}
-.hero small{letter-spacing:5px;color:#c5b49a}
-.hero h1{font-size:65px;line-height:1.2;margin:20px 0}
-.hero p{color:#bbb;line-height:2;margin-bottom:25px}
-.primary-btn{
-  background:white;color:black;border:0;
-  padding:14px 30px;font-weight:700;
-}
-.hero img{
-  position:absolute;right:48%;width:49%;
-  height:100%;object-fit:contain;
-  opacity:.8;
-}
-.section{padding:65px 7%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:30px;letter-spacing:2px}
-.section-title p{color:#888;margin-top:8px;font-size:13px}
-.categories{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-.category{
-  background:#111;color:white;text-align:center;
-  padding:35px 10px;cursor:pointer;
-  transition:.3s;
-}
-.category:hover{background:#333}
-.category h3{font-size:21px}
-.category p{font-size:12px;color:#bbb;margin-top:8px}
-.toolbar{
-  display:flex;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:25px;
-}
-.toolbar input,.toolbar select{
-  padding:12px;border:1px solid #ddd;
-  background:white;font-family:inherit;
-}
-.toolbar input{flex:1;min-width:180px}
-.products{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:20px;
-}
-.product{cursor:pointer}
-.product-image{
-  background:#f3f3f3;height:250px;
-  overflow:hidden;position:relative;
-}
-.product-image img{
-  width:100%;height:100%;object-fit:cover;
-  transition:.4s;
-}
-.product:hover img{transform:scale(1.06)}
-.tag{
-  position:absolute;top:12px;right:12px;
-  background:#111;color:white;
-  font-size:10px;padding:5px 10px;
-}
-.product-info{padding:12px 2px}
-.brand{color:#888;font-size:11px;letter-spacing:1px}
-.product-info h3{font-size:15px;margin:5px 0}
-.price{font-weight:700}
-.product-info button{
-  width:100%;padding:10px;margin-top:12px;
-  background:#111;color:white;border:0;
-}
-.product-info button:hover{background:#444}
-.sizes{display:flex;gap:8px;margin-top:10px}
-.size{
-  border:1px solid #ddd;padding:5px 9px;
-  font-size:11px;background:white;
-}
-.size.selected{background:#111;color:white}
-.promo{
-  background:#111;color:white;text-align:center;
-  padding:65px 20px;
-}
-.promo h2{font-size:32px}
-.promo p{color:#bbb;margin:10px}
-footer{
-  background:#090909;color:white;
-  padding:45px 7%;text-align:center;
-}
-footer .logo{margin-bottom:12px}
-footer p{color:#999;font-size:12px;line-height:2}
-.cart-panel{
-  position:fixed;top:0;left:-400px;
-  width:min(370px,90%);height:100vh;
-  background:white;z-index:30;
-  padding:25px;box-shadow:0 0 30px #0002;
-  transition:.3s;overflow:auto;
-}
-.cart-panel.open{left:0}
-.cart-head{display:flex;justify-content:space-between}
-.cart-item{
-  display:flex;gap:12px;align-items:center;
-  border-bottom:1px solid #eee;padding:15px 0;
-}
-.cart-item img{width:65px;height:65px;object-fit:cover}
-.cart-item button{border:0;background:none;color:#a00}
-.cart-total{font-weight:700;margin:20px 0}
-.checkout{
-  width:100%;padding:13px;background:#111;
-  color:white;border:0;
-}
-.overlay{
-  display:none;position:fixed;inset:0;
-  background:#0008;z-index:20;
-}
-.overlay.show{display:block}
-@media(max-width:850px){
-  .products{grid-template-columns:repeat(2,1fr)}
-  .hero{min-height:450px}
-  .hero h1{font-size:43px}
-  .hero img{right:35%;width:65%;opacity:.4}
-  nav{gap:10px}
-}
-@media(max-width:520px){
-  header{padding:14px 4%}
-  .logo{font-size:23px}
-  nav a{font-size:10px}
-  .header-actions button{padding:7px}
-  .hero{padding:50px 7%;min-height:420px}
-  .hero h1{font-size:40px}
-  .categories{grid-template-columns:1fr}
-  .products{gap:12px}
-  .product-image{height:180px}
-  .section{padding:45px 5%}
-}
+:root{--black:#111;--white:#fff;--line:#e8e8e8;--muted:#777;--beige:#f2eee7;--green:#315c48}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--black);font-family:'DM Sans',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.announcement{background:#111;color:#fff;text-align:center;padding:10px 12px;font-size:10px;letter-spacing:1.8px}.header{height:76px;padding:0 5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}.navlinks{display:flex;gap:24px}.navlinks a,.footer a{font-size:11px;letter-spacing:1px;text-decoration:none;color:#111}.wordmark{font-weight:800;letter-spacing:9px;font-size:28px;line-height:1;text-align:center;white-space:nowrap}.wordmark:after{content:'';display:block;width:34px;height:2px;background:#111;margin:7px auto 0}.headerActions{display:flex;justify-content:flex-end;align-items:center;gap:8px}.plain{border:0;background:transparent;padding:10px;font-size:11px;letter-spacing:1px}.hero{width:92%;margin:26px auto 70px;background:#111;color:#fff;display:grid;grid-template-columns:1.1fr 1fr;min-height:580px;overflow:hidden}.heroVisual{position:relative;min-height:580px;background:#ddd}.heroVisual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.heroVisual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,rgba(0,0,0,.2))}.heroCopy{padding:65px 9%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(130deg,#101010,#202020)}.eyebrow{font-size:10px;letter-spacing:3px;color:#c9bca8}.hero h1{font-size:clamp(48px,6vw,82px);line-height:.88;letter-spacing:-3px;margin:22px 0;font-weight:800}.hero p{max-width:390px;color:#c9c9c9;font-size:14px;line-height:1.9}.heroBrands{margin-top:30px;font-size:9px;line-height:2.1;letter-spacing:1.5px;color:#aaa}.btn{border:1px solid #111;background:#111;color:#fff;padding:14px 22px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.btn.light{align-self:flex-start;background:#fff;color:#111;border-color:#fff;margin-top:16px}.btn:disabled{opacity:.45;cursor:not-allowed}.section{width:90%;max-width:1440px;margin:0 auto 78px}.sectionTop{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}.sectionTop h2{font-size:25px;letter-spacing:2px;margin:0}.sectionTop p{font-size:10px;color:#777;letter-spacing:1px;margin:0}.brandStrip{display:flex;gap:10px;overflow:auto;padding:4px 0 18px;margin-bottom:10px}.brandCollection{width:90%;max-width:1440px;margin:0 auto 78px}.brandGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}.brandCard{border:0;background:transparent;padding:0;text-align:left;color:#111;cursor:pointer;min-width:0}.brandCard img{display:block;width:100%;aspect-ratio:1.27/1;object-fit:cover;border-radius:15px;background:#171717;transition:transform .3s,filter .3s}.brandCard:hover img{transform:translateY(-3px);filter:brightness(.9)}.brandCard span{display:block;text-align:center;padding:12px 4px 0;font-size:16px;font-weight:700;letter-spacing:1px}.brandCollection .sectionTop{margin-bottom:22px}.productPhoto{display:block;width:100%;padding:0;border:0;text-align:center;color:inherit}.productPhoto:focus-visible,.brandCard:focus-visible{outline:2px solid #111;outline-offset:4px}.productNameButton{padding:0;border:0;background:none;text-align:left;font-weight:700;font-size:13px;margin:7px 0;cursor:pointer}.productPhoto:after{content:'VIEW DETAILS';position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 13px;font-size:9px;letter-spacing:1px;opacity:0;transition:opacity .2s;white-space:nowrap}.product:hover .productPhoto:after{opacity:1}.brandChip,.filter{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:10px 15px;font-size:10px;letter-spacing:1px}.brandChip.active,.filter.active{background:#111;color:#fff;border-color:#111}.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 22px}.filters{display:flex;gap:7px;flex-wrap:wrap}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input,.tools select{border:1px solid #ddd;padding:10px 12px;background:#fff;font-size:11px;min-width:145px}.productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 16px}.product{min-width:0}.productPhoto{position:relative;aspect-ratio:1/1.06;background:var(--beige);overflow:hidden;cursor:pointer}.productPhoto img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}.product:hover .productPhoto img{transform:scale(1.045)}.productInfo{padding:12px 2px}.brandName{font-size:9px;color:#888;letter-spacing:1.6px}.productName{font-size:13px;font-weight:700;margin:7px 0}.productPrice{font-size:12px}.productActions{display:flex;gap:7px;margin-top:12px}.productActions button{flex:1;padding:10px 4px;font-size:9px;letter-spacing:.7px;border:1px solid #111;background:#111;color:#fff}.productActions button.secondary{background:#fff;color:#111}.empty{padding:55px 15px;text-align:center;color:#777;grid-column:1/-1}.features{background:#111;color:#fff;padding:42px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}.features b{font-size:10px;letter-spacing:1.5px}.features p{font-size:11px;line-height:1.7;color:#bbb}.footer{padding:42px 5%;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer p{font-size:11px;color:#777}.footer .wordmark{display:inline-block;font-size:22px}.footer .wordmark:after{margin:6px auto}.footerCol{min-width:180px}.adminTrigger{font-size:10px;color:#888;text-decoration:underline;cursor:pointer}.modal{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;padding:28px;position:relative}.dialog.wide{width:min(980px,100%)}.close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px}.dialog h3{font-size:17px;letter-spacing:1px;margin:0 0 20px}.field{display:grid;gap:7px;font-size:11px;margin:13px 0}.field input,.field select,.field textarea{border:1px solid #ddd;padding:12px;width:100%;background:#fff;font-size:12px}.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}.galleryMain{width:100%;height:340px;object-fit:contain;background:var(--beige)}.thumbs{display:flex;gap:8px;overflow:auto;padding:10px 0}.thumb{border:1px solid #ddd;background:#fff;padding:4px;min-width:72px;width:72px}.thumb img{width:100%;height:60px;object-fit:contain;background:var(--beige)}.thumb.active{border:2px solid #111}.sizes{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}.size{min-width:48px;padding:10px;border:1px solid #ccc;background:#fff;font-size:11px}.size.selected{background:#111;color:#fff}.size.sold{color:#aaa;background:#f7f7f7;border-style:dashed;text-decoration:line-through;cursor:not-allowed}.size small{display:block;font-size:7px;text-decoration:none;white-space:nowrap}.cartLine,.orderLine{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0;font-size:12px}.muted{font-size:10px;color:#777;line-height:1.6}.adminTabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.adminTabs button{border:1px solid #ddd;background:#fff;padding:10px 14px;font-size:10px}.adminTabs button.active{background:#111;color:#fff}.adminRow{border:1px solid #eee;padding:12px;margin:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}.adminRow button{border:1px solid #ddd;background:#fff;padding:8px 10px;font-size:10px}.status{font-size:9px;letter-spacing:1px;background:#f1f1f1;padding:5px 8px}.notice{padding:12px;background:#f4f2ed;font-size:10px;line-height:1.7;color:#555;margin:12px 0}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;font-size:11px;z-index:100;display:none}.toast.show{display:block}@media(max-width:900px){.brandGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:500px}.heroVisual{min-height:500px}}@media(max-width:650px){.brandCollection{width:92%;margin-bottom:55px}.brandGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.brandCard img{border-radius:12px}.brandCard span{font-size:13px;padding-top:9px}.productNameButton{font-size:11px}.productPhoto:after{opacity:1;font-size:8px;padding:7px 10px;bottom:8px}.header{height:65px;padding:0 4%;grid-template-columns:1fr auto 1fr}.navlinks{gap:8px}.navlinks a{font-size:9px}.navlinks a:nth-child(2){display:none}.wordmark{font-size:20px;letter-spacing:6px}.plain{font-size:9px;padding:7px}.hero{width:94%;display:flex;flex-direction:column-reverse;margin:15px auto 48px}.heroVisual{height:330px;min-height:330px}.heroCopy{padding:34px 7% 38px}.hero h1{font-size:55px}.section{width:92%;margin-bottom:55px}.sectionTop h2{font-size:20px}.productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}.productName{font-size:11px}.tools{width:100%}.tools input,.tools select{flex:1;min-width:0}.features{grid-template-columns:1fr;gap:8px}.row{flex-direction:column;gap:0}.dialog{padding:24px 17px}.galleryMain{height:260px}.adminRow{align-items:flex-start;flex-direction:column}.footer{padding:32px 6%}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">SOLEVA.</div>
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#categories">الأقسام</a>
-    <a href="#products">المنتجات</a>
-  </nav>
-  <div class="header-actions">
-    <button onclick="toggleLanguage()">EN / AR</button>
-    <button onclick="openCart()">🛍 <span id="cartCount">0</span></button>
-  </div>
-</header>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <small>THE NEXT STEP</small>
-    <h1>WALK YOUR<br>OWN WAY.</h1>
-    <p>اكتشف عالم الأحذية الرياضية مع SOLEVA.<br>
-    ستايل مختلف. تفاصيل مميزة. وشخصية خاصة بيك.</p>
-    <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-      اكتشف المجموعة
-    </button>
-  </div>
-  <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900" alt="SOLEVA sneaker">
-</section>
-
-<section class="section" id="categories">
-  <div class="section-title">
-    <h2>SHOP BY CATEGORY</h2>
-    <p>اختار مجموعتك المفضلة</p>
-  </div>
-  <div class="categories">
-    <div class="category" onclick="filterGender('Men')">
-      <h3>MEN</h3><p>رجالي</p>
-    </div>
-    <div class="category" onclick="filterGender('Women')">
-      <h3>WOMEN</h3><p>حريمي</p>
-    </div>
-    <div class="category" onclick="filterGender('All')">
-      <h3>ALL COLLECTION</h3><p>كل المنتجات</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="section-title">
-    <h2>THE COLLECTION</h2>
-    <p>Find your next favorite pair.</p>
-  </div>
-
-  <div class="toolbar">
-    <input id="search" placeholder="ابحث عن البراند أو المنتج..." oninput="renderProducts()">
-    <select id="brandFilter" onchange="renderProducts()">
-      <option value="All">كل البراندات</option>
-      <option>Nike</option>
-      <option>Adidas</option>
-      <option>Balenciaga</option>
-      <option>ASICS</option>
-      <option>New Balance</option>
-      <option>Timberland</option>
-    </select>
-  </div>
-
-  <div class="products" id="productList"></div>
-</section>
-
-<section class="promo">
-  <h2>YOUR STYLE. YOUR SOLEVA.</h2>
-  <p>Step into something different.</p>
-</section>
-
-<footer>
-  <div class="logo">SOLEVA.</div>
-  <p>Premium Sneakers Store</p>
-  <p>© 2026 SOLEVA. All Rights Reserved.</p>
-</footer>
-
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-
-<div class="cart-panel" id="cart">
-  <div class="cart-head">
-    <h2>سلة المشتريات</h2>
-    <button onclick="closeCart()">✕</button>
-  </div>
-  <div id="cartItems"></div>
-  <div class="cart-total" id="cartTotal">الإجمالي: 0 EGP</div>
-  <button class="checkout" onclick="checkout()">إتمام الطلب</button>
-</div>
-
+<div class="announcement" id="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER 5,000 EGP · SOLEVA</div>
+<header class="header"><nav class="navlinks"><a href="#shop" data-i18n="shop">SHOP</a><a href="#about" data-i18n="story">OUR STORY</a></nav><div class="wordmark">SOLEVA</div><div class="headerActions"><button class="plain" id="langToggle">عربي</button><button class="plain" onclick="openCart()"><span data-i18n="bag">BAG</span> (<span id="cartCount">0</span>)</button></div></header>
+<section class="hero"><div class="heroVisual"><img src="assets/soleva-intro-collage.jpg" alt="SOLEVA fashion campaign collage"></div><div class="heroCopy"><div class="eyebrow">A CURATED SNEAKER DESTINATION</div><h1>THE ART<br>OF EVERY<br>STEP.</h1><p data-i18n="heroDesc">A considered edit of sneakers and streetwear. Distinctive pieces, made to move with your style.</p><button class="btn light" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})" data-i18n="explore">EXPLORE THE EDIT</button><div class="heroBrands">ADIDAS · NIKE · BALENCIAGA · ASICS · ON · NUMERIS · TIMBERLAND</div></div></section>
+<section class="brandCollection" id="brands"><div class="sectionTop"><h2>SOLEVA BRAND COLLECTION</h2><p>DISCOVER YOUR BRAND</p></div><div class="brandGrid">
+<button class="brandCard" type="button" onclick="selectBrand('Adidas')"><img src="assets/brand-adidas.jpg" alt="Adidas collection"><span>ADIDAS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Nike')"><img src="assets/brand-nike.jpg" alt="Nike collection"><span>NIKE</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('ASICS')"><img src="assets/brand-asics.jpg" alt="ASICS collection"><span>ASICS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Balenciaga')"><img src="assets/brand-balenciaga.jpg" alt="Balenciaga collection"><span>BALENCIAGA</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Numeris')"><img src="assets/brand-numeris.jpg" alt="Numeris collection"><span>NUMERIS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('On Cloud')"><img src="assets/brand-on-cloud.jpg" alt="On Cloud collection"><span>ON CLOUD</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Timberland')"><img src="assets/brand-timberland.jpg" alt="Timberland collection"><span>TIMBERLAND</span></button>
+</div></section>
+<section class="section" id="shop"><div class="sectionTop"><h2 data-i18n="collection">THE COLLECTION</h2><p data-i18n="curated">CURATED FOR EVERY STEP</p></div><div class="toolbar"><div class="filters"><button class="filter active" data-gender="all" data-i18n="all">ALL</button><button class="filter" data-gender="men" data-i18n="men">MEN</button><button class="filter" data-gender="women" data-i18n="women">WOMEN</button></div><div class="tools"><input id="searchInput" type="search" placeholder="Search products or brands"><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></div><div class="productGrid" id="productGrid"><div class="empty">Loading SOLEVA collection…</div></div></section>
+<section class="features" id="about"><div><b data-i18n="selected">CAREFULLY SELECTED</b><p data-i18n="selectedDesc">A considered selection to complete your style.</p></div><div><b data-i18n="easy">EASY ORDERING</b><p data-i18n="easyDesc">A simple checkout with cash on delivery.</p></div><div><b data-i18n="everyday">MADE FOR EVERYDAY</b><p data-i18n="everydayDesc">Your next step starts with SOLEVA.</p></div></section>
+<footer class="footer"><div class="footerCol"><div class="wordmark">SOLEVA</div><p>STEP INTO YOUR STYLE.</p></div><div class="footerCol"><b style="font-size:10px;letter-spacing:1px">CONTACT</b><p>soleva.store@gmail.com</p><p>© SOLEVA 2026</p><span class="adminTrigger" onclick="openAdminLogin()">STORE ADMINISTRATION</span></div></footer>
+<div class="modal" id="productModal"><div class="dialog"><button class="close" onclick="closeModal('productModal')">×</button><div id="productDetail"></div></div></div>
+<div class="modal" id="cartModal"><div class="dialog"><button class="close" onclick="closeModal('cartModal')">×</button><h3 data-i18n="yourBag">YOUR BAG</h3><div id="cartItems"></div><div class="cartLine"><b>Subtotal</b><b id="cartTotal">0 EGP</b></div><button class="btn" style="width:100%;margin-top:18px" onclick="startCheckout()" data-i18n="checkout">CONTINUE TO CHECKOUT</button></div></div>
+<div class="modal" id="checkoutModal"><div class="dialog"><button class="close" onclick="closeModal('checkoutModal')">×</button><h3 data-i18n="completeOrder">COMPLETE YOUR ORDER</h3><form id="checkoutForm"><label class="field" data-i18n="fullName">FULL NAME<input name="name" required autocomplete="name"></label><div class="row"><label class="field" data-i18n="phone">MOBILE NUMBER<input name="phone" required type="tel" autocomplete="tel"></label><label class="field" data-i18n="city">CITY / GOVERNORATE<input name="city" required></label></div><label class="field" data-i18n="address">FULL ADDRESS<textarea name="address" required rows="3"></textarea></label><div class="notice" data-i18n="codNote">Payment method: Cash on Delivery. Pay when your order arrives.</div><button class="btn" style="width:100%" data-i18n="placeOrder">PLACE ORDER</button></form></div></div>
+<div class="modal" id="adminLogin"><div class="dialog"><button class="close" onclick="closeModal('adminLogin')">×</button><h3>SOLEVA ADMIN</h3><form id="loginForm"><label class="field">EMAIL<input name="email" type="email" required value="soleva.store@gmail.com"></label><label class="field">PASSWORD<input name="password" type="password" required autocomplete="current-password"></label><button class="btn" style="width:100%">SIGN IN</button></form><p class="muted">Private store management.</p></div></div>
+<div class="modal" id="adminModal"><div class="dialog wide"><button class="close" onclick="closeModal('adminModal')">×</button><h3>SOLEVA — STORE MANAGEMENT</h3><div class="adminTabs"><button class="active" data-tab="products">PRODUCTS</button><button data-tab="orders">ORDERS</button><button data-tab="new">ADD PRODUCT</button><button onclick="adminSignOut()">SIGN OUT</button></div><div id="adminProducts"></div><div id="adminOrders" class="hidden"></div><div id="adminNew" class="hidden"><form id="productForm"><input type="hidden" name="id"><label class="field">PRODUCT NAME<input name="name" required></label><div class="row"><label class="field">BRAND<select name="brand" required></select></label><label class="field">PRICE (EGP)<input name="price" type="number" min="0" step="1" required></label></div><div class="row"><label class="field">CATEGORY<select name="category"><option value="men">MEN</option><option value="women">WOMEN</option></select></label><label class="field">AVAILABLE SIZES (40–45)<input name="sizes" placeholder="40,41,42,43,44,45"></label></div><label class="field">DESCRIPTION<textarea name="description" rows="2"></textarea></label><label class="field">PRODUCT PHOTOS (multiple angles)<input name="photos" type="file" accept="image/*" multiple></label><label class="field">OR IMAGE URLS (one per line)<textarea name="imageUrls" rows="2" placeholder="https://..."></textarea></label><button class="btn">SAVE PRODUCT</button><button type="button" class="filter" onclick="resetProductForm()">CLEAR FORM</button></form><div class="notice">Upload several photos for front, side, back and box views. Photos are saved to SOLEVA storage.</div></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const products = [
-  {id:1,name:"Air Max Style",brand:"Nike",price:2500,gender:"Men",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-  {id:2,name:"Classic Street",brand:"Adidas",price:2200,gender:"Men",image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600"},
-  {id:3,name:"Urban Runner",brand:"ASICS",price:2800,gender:"Women",image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600"},
-  {id:4,name:"Premium Street",brand:"Balenciaga",price:3500,gender:"Women",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=600"},
-  {id:5,name:"Classic Runner",brand:"New Balance",price:2600,gender:"Men",image:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600"},
-  {id:6,name:"Outdoor Style",brand:"Timberland",price:3200,gender:"Men",image:"https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=600"}
-];
-
-let cart = [];
-let genderFilter = "All";
-let language = "ar";
-
-function renderProducts(){
-  const search = document.getElementById("search").value.toLowerCase();
-  const brand = document.getElementById("brandFilter").value;
-  const filtered = products.filter(p =>
-    (genderFilter === "All" || p.gender === genderFilter) &&
-    (brand === "All" || p.brand === brand) &&
-    (p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search))
-  );
-
-  document.getElementById("productList").innerHTML = filtered.map(p => `
-    <div class="product">
-      <div class="product-image">
-        <span class="tag">${p.brand}</span>
-        <img src="${p.image}" alt="${p.name}">
-      </div>
-      <div class="product-info">
-        <span class="brand">${p.brand.toUpperCase()}</span>
-        <h3>${p.name}</h3>
-        <div class="price">${p.price.toLocaleString()} EGP</div>
-        <div class="sizes">
-          ${[40,41,42,43,44,45].map(s=>`
-            <button class="size" onclick="selectSize(${p.id},${s},this)">${s}</button>
-          `).join("")}
-        </div>
-        <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-let selectedSizes = {};
-
-function selectSize(id,size,button){
-  selectedSizes[id]=size;
-  button.parentElement.querySelectorAll(".size").forEach(b=>b.classList.remove("selected"));
-  button.classList.add("selected");
-}
-
-function addToCart(id){
-  const size = selectedSizes[id];
-  if(!size){
-    alert("من فضلك اختار المقاس الأول");
-    return;
-  }
-  const product = products.find(p=>p.id===id);
-  cart.push({...product,size});
-  updateCart();
-  alert("تمت إضافة المنتج إلى السلة");
-}
-
-function updateCart(){
-  document.getElementById("cartCount").innerText=cart.length;
-  document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`
-    <div class="cart-item">
-      <img src="${p.image}">
-      <div>
-        <strong>${p.name}</strong>
-        <p>المقاس: ${p.size}</p>
-        <p>${p.price.toLocaleString()} EGP</p>
-        <button onclick="removeItem(${i})">حذف</button>
-      </div>
-    </div>
-  `).join("");
-  const total=cart.reduce((sum,p)=>sum+p.price,0);
-  document.getElementById("cartTotal").innerText="الإجمالي: "+total.toLocaleString()+" EGP";
-}
-
-function removeItem(i){
-  cart.splice(i,1);
-  updateCart();
-}
-
-function openCart(){
-  document.getElementById("cart").classList.add("open");
-  document.getElementById("overlay").classList.add("show");
-}
-function closeCart(){
-  document.getElementById("cart").classList.remove("open");
-  document.getElementById("overlay").classList.remove("show");
-}
-
-function checkout(){
-  if(!cart.length){
-    alert("السلة فارغة");
-    return;
-  }
-  const details=cart.map(p=>`${p.name} - Size ${p.size} - ${p.price} EGP`).join("\n");
-  const total=cart.reduce((sum,p)=>sum+p.price,0);
-  const message=`Hello SOLEVA, I want to place an order:\n${details}\nTotal: ${total} EGP`;
-  alert("تم تجهيز تفاصيل طلبك:\n\n"+message+"\n\nالخطوة التالية هي ربط الطلبات بواتساب وقاعدة البيانات.");
-}
-
-function filterGender(gender){
-  genderFilter=gender;
-  renderProducts();
-  document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-
-function toggleLanguage(){
-  alert("هنكمل إعداد النسخة الإنجليزية بالكامل في المرحلة التالية.");
-}
-
-renderProducts();
+const SUPABASE_URL='https://bhzjgjnzgdzyinxfabmv.supabase.co';
+const SUPABASE_KEY='sb_publishable_Fvb_JXFVwp_qrf_TLXwNiQ_lLNQ08nT';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const BRANDS=['Adidas','Nike','Balenciaga','ASICS','On Cloud','Numeris','Timberland','New Balance','Golden Goose','Vans','Puma','Converse','HOKA','Salomon'];
+const TXT={en:{shop:'SHOP',story:'OUR STORY',bag:'BAG',heroDesc:'A considered edit of sneakers and streetwear. Distinctive pieces, made to move with your style.',explore:'EXPLORE THE EDIT',collection:'THE COLLECTION',curated:'CURATED FOR EVERY STEP',all:'ALL',men:'MEN',women:'WOMEN',selected:'CAREFULLY SELECTED',selectedDesc:'A considered selection to complete your style.',easy:'EASY ORDERING',easyDesc:'A simple checkout with cash on delivery.',everyday:'MADE FOR EVERYDAY',everydayDesc:'Your next step starts with SOLEVA.',yourBag:'YOUR BAG',checkout:'CONTINUE TO CHECKOUT',completeOrder:'COMPLETE YOUR ORDER',fullName:'FULL NAME',phone:'MOBILE NUMBER',city:'CITY / GOVERNORATE',address:'FULL ADDRESS',codNote:'Payment method: Cash on Delivery. Pay when your order arrives.',placeOrder:'PLACE ORDER',search:'Search products or brands',empty:'No products found. Check back soon.'},ar:{shop:'المتجر',story:'قصتنا',bag:'الحقيبة',heroDesc:'اختيارات مميزة من السنيكرز والستريت وير. قطع مختلفة تكمل أسلوبك في كل خطوة.',explore:'اكتشف المجموعة',collection:'المجموعة',curated:'اختيارات لكل خطوة',all:'الكل',men:'رجالي',women:'حريمي',selected:'اختيارات بعناية',selectedDesc:'مجموعة مختارة تكمل أسلوبك.',easy:'طلب سهل',easyDesc:'اطلب بسهولة وادفع عند الاستلام.',everyday:'لكل يوم',everydayDesc:'خطوتك الجاية تبدأ مع SOLEVA.',yourBag:'حقيبتك',checkout:'إتمام الطلب',completeOrder:'تأكيد بيانات الطلب',fullName:'الاسم بالكامل',phone:'رقم الموبايل',city:'المحافظة / المدينة',address:'العنوان بالتفصيل',codNote:'طريقة الدفع: الدفع عند الاستلام. ادفع عند وصول طلبك.',placeOrder:'تأكيد الطلب',search:'ابحث عن منتج أو براند',empty:'لا توجد منتجات حالياً.'}};
+let lang='en',products=[],cart=[],gender='all',brand='all',selectedSize=40,activeProduct=null,adminUser=null;
+const t=k=>TXT[lang][k]||k;const money=n=>Number(n||0).toLocaleString('en-US')+' EGP';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langToggle').textContent=lang==='ar'?'EN':'عربي';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(el.tagName==='INPUT')el.placeholder=t(k);else if(el.tagName==='LABEL'&&el.firstChild)el.firstChild.textContent=t(k)+' ';else el.textContent=t(k)});document.getElementById('searchInput').placeholder=t('search');renderProducts()}
+document.getElementById('langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';setLang()};
+function renderBrands(){const strip=document.getElementById('brandStrip');if(!strip)return;strip.innerHTML=['ALL BRANDS',...BRANDS].map(b=>`<button class="brandChip ${brand===(b==='ALL BRANDS'?'all':b)?'active':''}" data-brand="${b==='ALL BRANDS'?'all':esc(b)}">${b}</button>`).join('');strip.querySelectorAll('.brandChip').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;renderBrands();renderProducts()});}
+function selectBrand(name){brand=name;gender='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender==='all'));renderBrands();renderProducts();document.querySelector('#shop').scrollIntoView({behavior:'smooth'});}
+function filtered(){let q=document.getElementById('searchInput').value.toLowerCase(),sort=document.getElementById('sortSelect').value;let list=products.filter(p=>(gender==='all'||p.category===gender)&&(brand==='all'||(p.brand||'').toLowerCase()===brand.toLowerCase())&&(!q||`${p.name} ${p.brand} ${p.description}`.toLowerCase().includes(q)));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);return list}
+function renderProducts(){const list=filtered();document.getElementById('productGrid').innerHTML=list.length?list.map(p=>{let imgs=p.images||[],src=imgs[0]||'';return `<article class="product"><button type="button" class="productPhoto" onclick="showProduct('${p.id}')" aria-label="View details for ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:''}</button><div class="productInfo"><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><button type="button" class="productNameButton" onclick="showProduct('${p.id}')">${esc(p.name)}</button><div class="productPrice">${money(p.price)}</div><div class="productActions"><button type="button" onclick="showProduct('${p.id}')">VIEW PRODUCT</button><button type="button" class="secondary" onclick="showProduct('${p.id}')">QUICK VIEW</button></div></div></article>`}).join(''):`<div class="empty">${t('empty')}</div>`}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.gender;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));document.getElementById('searchInput').addEventListener('input',renderProducts);document.getElementById('sortSelect').addEventListener('change',renderProducts);
+async function loadProducts(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){console.error(error);toast('Could not load products. Apply the SOLEVA database setup SQL.');products=[]}else{products=(data||[]).map(p=>({...p,images:Array.isArray(p.images)?p.images:[],sizes:Array.isArray(p.sizes)?p.sizes:[40,41,42,43,44,45]}))}renderProducts()}
+function openModal(id){const el=document.getElementById(id);if(!el)return;el.classList.add('show');document.body.style.overflow='hidden'}function closeModal(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('show');if(!document.querySelector('.modal.show'))document.body.style.overflow=''}document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>closeModal(m.id))});
+function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;activeProduct=p;selectedSize=(p.sizes||[])[0]||40;const imgs=p.images||[];document.getElementById('productDetail').innerHTML=`${imgs.length?`<img class="galleryMain" id="galleryMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">`:`<div class="galleryMain" style="display:grid;place-items:center;color:#777">Product photos coming soon</div>`}<div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===0?'active':''}" onclick="chooseImage(${i},this)"><img src="${esc(im)}" alt="Product view ${i+1}"></button>`).join('')}</div><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><h2 style="font-size:22px;margin:8px 0">${esc(p.name)}</h2><b>${money(p.price)}</b><p class="muted">${esc(p.description||'')}</p><b style="font-size:10px;letter-spacing:1px">SELECT SIZE (EU)</b><div class="sizes">${[40,41,42,43,44,45].map(s=>{let ok=(p.sizes||[]).includes(s);return `<button class="size ${ok&&s===selectedSize?'selected':''} ${ok?'':'sold'}" ${ok?`onclick="selectProductSize(${s},this)"`:'disabled'}>${s}${ok?'':'<small>OUT OF STOCK</small>'}</button>`}).join('')}</div><button class="btn" style="width:100%" ${p.sizes?.length?'':'disabled'} onclick="addCart('${p.id}')">ADD TO BAG</button>`;openModal('productModal')}
+function chooseImage(i,b){document.getElementById('galleryMain').src=activeProduct.images[i];document.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('active',x===b))}function selectProductSize(s,b){selectedSize=s;document.querySelectorAll('.size').forEach(x=>x.classList.toggle('selected',x===b))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||!(p.sizes||[]).includes(selectedSize))return;let x=cart.find(x=>x.id===id&&x.size===selectedSize);if(x)x.qty++;else cart.push({id,size:selectedSize,qty:1});updateCart();closeModal('productModal');openCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cartLine"><div><b>${esc(p?.name)}</b><div class="muted">EU ${x.size} · Qty ${x.qty}</div></div><b>${money((p?.price||0)*x.qty)}</b><button class="plain" onclick="removeCart('${x.id}',${x.size})">×</button></div>`}).join(''):'<p class="muted">Your bag is empty.</p>';document.getElementById('cartTotal').textContent=money(cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0))}
+function removeCart(id,size){cart=cart.filter(x=>!(x.id===id&&x.size===size));updateCart()}function openCart(){updateCart();openModal('cartModal')}function startCheckout(){if(!cart.length)return toast('Your bag is empty');closeModal('cartModal');openModal('checkoutModal')}
+document.getElementById('checkoutForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return {product_id:x.id,name:p?.name,brand:p?.brand,size:x.size,quantity:x.qty,unit_price:p?.price}});const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);const {error}=await db.from('orders').insert({customer_name:f.name,phone:f.phone,address:f.address,city:f.city,payment_method:'cash_on_delivery',items,total,status:'new'});if(error){console.error(error);toast('Order could not be submitted. Please try again.');return}cart=[];updateCart();closeModal('checkoutModal');e.target.reset();toast(lang==='ar'?'تم استلام طلبك بنجاح!':'Your order has been received. Thank you!')});
+function openAdminLogin(){openModal('adminLogin')}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const {data,error}=await db.auth.signInWithPassword({email:f.email,password:f.password});if(error){toast(error.message);return}const {data:ok,error:checkErr}=await db.rpc('is_soleva_admin');if(checkErr||!ok){await db.auth.signOut();toast('This account is not authorized as SOLEVA admin.');return}adminUser=data.user;closeModal('adminLogin');openAdmin();toast('Admin signed in')});
+function openAdmin(){openModal('adminModal');loadAdminProducts();loadAdminOrders();document.getElementById('productForm').elements.brand.innerHTML=BRANDS.map(b=>`<option>${b}</option>`).join('')}
+async function adminSignOut(){await db.auth.signOut();adminUser=null;closeModal('adminModal');toast('Signed out')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['Products','Orders','New'].forEach(n=>document.getElementById('admin'+n).classList.toggle('hidden',n.toLowerCase()!==b.dataset.tab))});
+async function loadAdminProducts(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){toast(error.message);return}products=data||[];renderProducts();document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="adminRow"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.brand)} · ${money(p.price)} · sizes ${(p.sizes||[]).join(', ')}</div></div><div><button onclick="editProduct('${p.id}')">EDIT</button><button onclick="deleteProduct('${p.id}')">DELETE</button></div></div>`).join('')||'<p class="muted">No products yet.</p>'}
+async function loadAdminOrders(){const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});if(error){document.getElementById('adminOrders').innerHTML=`<p class="muted">${esc(error.message)}</p>`;return}document.getElementById('adminOrders').innerHTML=(data||[]).map(o=>`<div class="adminRow" style="align-items:flex-start"><div><b>${esc(o.customer_name)}</b> <span class="status">${esc(o.status)}</span><div class="muted">${esc(o.phone)} · ${esc(o.city||'')} · ${esc(o.address||'')}</div><div class="muted">${(o.items||[]).map(i=>`${esc(i.name)} / EU ${i.size} × ${i.quantity}`).join(' · ')}</div><b>${money(o.total)}</b></div><div><select onchange="changeOrderStatus('${o.id}',this.value)"><option ${o.status==='new'?'selected':''} value="new">NEW</option><option ${o.status==='processing'?'selected':''} value="processing">PROCESSING</option><option ${o.status==='shipped'?'selected':''} value="shipped">SHIPPED</option><option ${o.status==='delivered'?'selected':''} value="delivered">DELIVERED</option><option ${o.status==='cancelled'?'selected':''} value="cancelled">CANCELLED</option></select></div></div>`).join('')||'<p class="muted">No orders yet.</p>'}
+async function changeOrderStatus(id,status){const {error}=await db.from('orders').update({status}).eq('id',id);if(error)toast(error.message);else toast('Order status updated')}
+function editProduct(id){const p=products.find(x=>x.id===id),f=document.getElementById('productForm');f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.brand.value=p.brand||BRANDS[0];f.elements.price.value=p.price;f.elements.category.value=p.category;f.elements.sizes.value=(p.sizes||[]).join(',');f.elements.description.value=p.description||'';f.elements.imageUrls.value=(p.images||[]).join('\n');f.elements.photos.value='';document.querySelector('[data-tab="new"]').click()}
+function resetProductForm(){document.getElementById('productForm').reset();document.getElementById('productForm').elements.id.value=''}
+async function uploadPhotos(files){const urls=[];for(const file of files){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=`${Date.now()}-${Math.random().toString(36).slice(2)}-${safe}`;const {error}=await db.storage.from('soleva-products').upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;const {data}=db.storage.from('soleva-products').getPublicUrl(path);urls.push(data.publicUrl)}return urls}
+document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));try{let images=d.imageUrls.split('\n').map(x=>x.trim()).filter(Boolean);if(f.elements.photos.files.length)images=[...images,...await uploadPhotos([...f.elements.photos.files])];const sizes=d.sizes.split(',').map(x=>Number(x.trim())).filter(x=>[40,41,42,43,44,45].includes(x));const payload={name:d.name,brand:d.brand,price:Number(d.price),category:d.category,description:d.description,images,sizes,stock:sizes.length};let result;if(d.id)result=await db.from('products').update(payload).eq('id',d.id);else result=await db.from('products').insert(payload);if(result.error)throw result.error;toast('Product saved');resetProductForm();await loadAdminProducts();document.querySelector('[data-tab="products"]').click()}catch(err){console.error(err);toast(err.message||'Could not save product')}});
+async function deleteProduct(id){if(!confirm('Delete this product?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)toast(error.message);else{toast('Product deleted');loadAdminProducts()}}
+(async()=>{renderBrands();setLang();document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.gender==='all'));await loadProducts();const {data}=await db.auth.getSession();if(data.session){const {data:ok}=await db.rpc('is_soleva_admin');if(ok){adminUser=data.session.user}}})();
 </script>
-
-</body>
-</html>
+</body></html>
