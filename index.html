@@ -241,13 +241,13 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   if(items.some(x=>!x.name||!Number.isFinite(Number(x.unit_price))))throw new Error('A product in your bag is no longer available. Please refresh and try again.');
   const total=items.reduce((sum,x)=>sum+Number(x.unit_price)*x.quantity,0);
   // Existing SOLEVA orders schema: city is included in the address field.
-  const {data:order,error}=await db.from('orders').insert({
+  const {error}=await db.from('orders').insert({
    customer_name:f.name.trim(),
    phone:f.phone.trim(),
    address:[f.city.trim(),f.address.trim()].filter(Boolean).join(' — '),
    items,
    total
-  }).select('id').single();
+  });
   if(error)throw error;
   const whatsappText=buildWhatsAppOrder(f,items,total);
   const whatsappUrl=`https://wa.me/${SOLEVA_WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
