@@ -227,6 +227,16 @@
  .beProductMeta .beView{font-size:7px;padding:7px 8px}
 }
 
+
+/* New brand identity treatments for the combined preview */
+.brandGucci{background:linear-gradient(135deg,#173b2e,#9a7842 55%,#1a3027)!important;color:#fff!important}
+.brandMcQueen{background:linear-gradient(135deg,#080808,#454545 55%,#111)!important;color:#fff!important}
+.brandPullBear{background:linear-gradient(135deg,#dedbd3,#88857e 55%,#3c3b38)!important;color:#fff!important}
+.brandGucci span,.brandMcQueen span,.brandPullBear span{font-family:Georgia,serif;letter-spacing:2px}
+.be-gucci .beHero{background:linear-gradient(120deg,#173b2e,#9a7842 55%,#1a3027)!important}
+.be-alexander-mcqueen .beHero{background:linear-gradient(120deg,#050505,#4b4b4b 58%,#111)!important}
+.be-pull-bear .beHero{background:linear-gradient(120deg,#d7d3ca,#77766f 55%,#282828)!important}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -249,7 +259,9 @@
 <button class="brandCard brandCardText brandPuma" type="button" onclick="selectBrand('Puma')" aria-label="Explore Puma"><span>PUMA</span></button>
 <button class="brandCard brandCardText brandConverse" type="button" onclick="selectBrand('Converse')" aria-label="Explore Converse"><span>CONVERSE</span></button>
 <button class="brandCard brandCardText brandHoka" type="button" onclick="selectBrand('HOKA')" aria-label="Explore HOKA"><span>HOKA</span></button>
-<button class="brandCard brandCardText brandSalomon" type="button" onclick="selectBrand('Salomon')" aria-label="Explore Salomon"><span>SALOMON</span></button>
+<button class="brandCard brandCardText brandGucci" type="button" onclick="selectBrand('Gucci')" aria-label="Explore Gucci"><span>GUCCI</span></button>
+<button class="brandCard brandCardText brandMcQueen" type="button" onclick="selectBrand('Alexander McQueen')" aria-label="Explore Alexander McQueen"><span>ALEXANDER<br>McQUEEN</span></button>
+<button class="brandCard brandCardText brandPullBear" type="button" onclick="selectBrand('Pull&Bear')" aria-label="Explore Pull and Bear"><span>PULL&amp;BEAR</span></button>
 </div></section>
 
 <section id="brandExperience" class="brandExperience hidden" aria-label="Brand showroom">
@@ -268,7 +280,7 @@
 const SUPABASE_URL='https://bhzjgjnzgdzyinxfabmv.supabase.co';
 const SUPABASE_KEY='sb_publishable_Fvb_JXFVwp_qrf_TLXwNiQ_lLNQ08nT';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const BRANDS=['Adidas','Nike','Balenciaga','ASICS','On Cloud','Numeris','Timberland','New Balance','Golden Goose','Vans','Puma','Converse','HOKA','Salomon'];
+const BRANDS=['Adidas','Nike','Balenciaga','ASICS','On Cloud','Numeris','Timberland','New Balance','Golden Goose','Vans','Puma','Converse','HOKA','Gucci','Alexander McQueen','Pull&Bear'];
 const TXT={en:{shop:'SHOP',story:'OUR STORY',bag:'BAG',heroDesc:'A considered edit of sneakers and streetwear. Distinctive pieces, made to move with your style.',storyHeading:'THE ART OF EVERY STEP.',storyBody:'SOLEVA brings together a considered selection of sneakers and streetwear for people who make every step their own. Discover standout styles, trusted names, and everyday icons — all in one place.',explore:'EXPLORE THE EDIT',collection:'THE COLLECTION',curated:'CURATED FOR EVERY STEP',all:'ALL',men:'MEN',women:'WOMEN',selected:'CAREFULLY SELECTED',selectedDesc:'A considered selection to complete your style.',easy:'EASY ORDERING',easyDesc:'A simple checkout with cash on delivery.',everyday:'MADE FOR EVERYDAY',everydayDesc:'Your next step starts with SOLEVA.',yourBag:'YOUR BAG',checkout:'CONTINUE TO CHECKOUT',completeOrder:'COMPLETE YOUR ORDER',fullName:'FULL NAME',phone:'MOBILE NUMBER',city:'CITY / GOVERNORATE',address:'FULL ADDRESS',codNote:'Payment method: Cash on Delivery. Pay when your order arrives.',placeOrder:'PLACE ORDER',search:'Search products or brands',empty:'No products found. Check back soon.'},ar:{shop:'المتجر',story:'قصتنا',bag:'الحقيبة',heroDesc:'اختيارات مميزة من السنيكرز والستريت وير. قطع مختلفة تكمل أسلوبك في كل خطوة.',storyHeading:'كل خطوة ليها حكاية.',storyBody:'في SOLEVA بنجمعلك اختيارات مميزة من السنيكرز والستريت وير، من أسماء بتحبها وستايلات تكمل شخصيتك. اكتشف مجموعتنا وخلي كل خطوة تعبر عنك.',explore:'اكتشف المجموعة',collection:'المجموعة',curated:'اختيارات لكل خطوة',all:'الكل',men:'رجالي',women:'حريمي',selected:'اختيارات بعناية',selectedDesc:'مجموعة مختارة تكمل أسلوبك.',easy:'طلب سهل',easyDesc:'اطلب بسهولة وادفع عند الاستلام.',everyday:'لكل يوم',everydayDesc:'خطوتك الجاية تبدأ مع SOLEVA.',yourBag:'حقيبتك',checkout:'إتمام الطلب',completeOrder:'تأكيد بيانات الطلب',fullName:'الاسم بالكامل',phone:'رقم الموبايل',city:'المحافظة / المدينة',address:'العنوان بالتفصيل',codNote:'طريقة الدفع: الدفع عند الاستلام. ادفع عند وصول طلبك.',placeOrder:'تأكيد الطلب',search:'ابحث عن منتج أو براند',empty:'لا توجد منتجات حالياً.'}};
 let lang='en',products=[],cart=[],gender='all',brand='all',selectedSize=40,activeProduct=null,adminUser=null;
 const t=k=>TXT[lang][k]||k;const money=n=>Number(n||0).toLocaleString('en-US')+' EGP';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -291,7 +303,9 @@ const BRAND_EXPERIENCES={
  'Puma':{className:'be-puma',kicker:'SPORTSTYLE / ENERGY',headline:'PUMA',copy:'A bold sportstyle edit built around movement, confident shapes and everyday versatility.',image:'',tag:'THE SPORTSTYLE ROOM'},
  'Converse':{className:'be-converse',kicker:'FOREVER / CLASSIC',headline:'CONVERSE',copy:'A stripped-back space for iconic canvas shapes and timeless self-expression.',image:'',tag:'THE CLASSICS WALL'},
  'HOKA':{className:'be-hoka',kicker:'MAXIMUM CUSHION / MOVEMENT',headline:'HOKA',copy:'A performance-focused gallery with sculptural forms and comfort-first design.',image:'',tag:'THE RUNNING LAB'},
- 'Salomon':{className:'be-salomon',kicker:'TRAIL / TECHNICAL',headline:'SALOMON',copy:'A technical showroom inspired by trail culture, functional detail and outdoor movement.',image:'',tag:'THE TRAIL ROOM'}
+ 'Gucci':{className:'be-gucci',kicker:'ITALIAN / ICONIC LUXURY',headline:'GUCCI',copy:'An elegant brand gallery inspired by Italian fashion heritage, distinctive details and contemporary luxury.',image:'',tag:'THE GUCCI EDIT'},
+ 'Alexander McQueen':{className:'be-alexander-mcqueen',kicker:'BRITISH / AVANT-GARDE',headline:'ALEXANDER McQUEEN',copy:'A dramatic, sculptural gallery inspired by bold silhouettes, sharp tailoring and expressive design.',image:'',tag:'THE McQUEEN GALLERY'},
+ 'Pull&Bear':{className:'be-pull-bear',kicker:'YOUNG / CASUAL / STREET',headline:'PULL&BEAR',copy:'A relaxed, youthful edit with casual streetwear energy and everyday essentials.',image:'',tag:'THE STREET EDIT'}
 };
 function closeBrandExperience(){document.getElementById('brandExperience').classList.add('hidden');document.body.style.overflow='';brand='all';renderBrands();renderProducts();}
 function renderBrandExperience(name){
