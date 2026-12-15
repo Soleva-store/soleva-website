@@ -236,13 +236,42 @@
 .be-alexander-mcqueen .beHero{background:linear-gradient(120deg,#050505,#4b4b4b 58%,#111)!important}
 .be-pull-bear .beHero{background:linear-gradient(120deg,#d7d3ca,#77766f 55%,#282828)!important}
 
+
+/* SOLEVA rotating featured-brand hero */
+.brandSlider{position:relative;width:100%;height:clamp(260px,29vw,430px);background:#080808;overflow:hidden}
+.brandSlides,.brandSlide{position:absolute;inset:0}
+.brandSlide{display:flex;align-items:stretch;opacity:0;visibility:hidden;transition:opacity .65s ease}
+.brandSlide.active{opacity:1;visibility:visible}
+.brandSlide>img{width:58%;height:100%;object-fit:cover;object-position:center 34%;display:block}
+.brandSlide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(8,8,8,.25) 48%,#080808 72%);pointer-events:none}
+.brandSlideCopy{position:absolute;z-index:2;right:7%;top:50%;transform:translateY(-50%);width:36%;text-align:center;color:#fff}
+.brandSlideCopy small{letter-spacing:4px;color:#c7b18c;font-size:10px}
+.brandSlideCopy h1{font:400 clamp(25px,4vw,54px) Georgia,serif;letter-spacing:2px;margin:16px 0}
+.brandSlideCopy p{font-size:11px;letter-spacing:4px;color:#ddd;margin:0 0 25px}
+.brandSlideCopy button{background:transparent;border:1px solid #ddd;color:#fff;border-radius:30px;padding:10px 24px;letter-spacing:1px;cursor:pointer}
+.sliderArrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #aaa;background:#1118;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.sliderArrow.prev{left:18px}.sliderArrow.next{right:18px}
+.sliderDots{position:absolute;z-index:4;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.sliderDots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#777;cursor:pointer}
+.sliderDots button.active{background:#fff;transform:scale(1.25)}
+@media(max-width:700px){.brandSlider{height:250px}.brandSlide>img{width:100%;object-position:34% center}.brandSlide:after{background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.72))}.brandSlideCopy{right:5%;width:48%}.brandSlideCopy h1{font-size:24px}.brandSlideCopy p{font-size:8px;letter-spacing:2px}.brandSlideCopy small{font-size:8px;letter-spacing:2px}.sliderArrow{width:30px;height:30px;font-size:22px}.sliderArrow.prev{left:8px}.sliderArrow.next{right:8px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="announcement" id="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER 5,000 EGP · SOLEVA</div>
 <header class="header"><nav class="navlinks"><a href="#shop" data-i18n="shop">SHOP</a><a href="#about" data-i18n="story">OUR STORY</a></nav><div class="wordmark">SOLEVA</div><div class="headerActions"><button class="plain" id="langToggle">عربي</button><button class="plain" onclick="openCart()"><span data-i18n="bag">BAG</span> (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero" aria-label="SOLEVA campaign"><div class="heroVisual"><img src="assets/soleva-hero-wide.jpg" alt="SOLEVA premium sneaker and streetwear campaign" fetchpriority="high"></div></section>
+<section class="brandSlider" id="top" aria-label="Featured brands">
+ <div class="brandSlides">
+  <article class="brandSlide active" data-brand="Nike"><img src="assets/brand-nike.jpg" alt="Nike fashion campaign"><div class="brandSlideCopy"><small>FEATURED BRAND</small><h1>NIKE</h1><p>MAKE EVERY MOVE COUNT.</p><button onclick="selectBrand('Nike')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide" data-brand="Adidas"><img src="assets/brand-adidas.jpg" alt="Adidas fashion campaign"><div class="brandSlideCopy"><small>FEATURED BRAND</small><h1>ADIDAS</h1><p>IMPOSSIBLE IS NOTHING.</p><button onclick="selectBrand('Adidas')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide" data-brand="ASICS"><img src="assets/brand-asics.jpg" alt="ASICS fashion campaign"><div class="brandSlideCopy"><small>FEATURED BRAND</small><h1>ASICS</h1><p>MOVE YOUR MIND.</p><button onclick="selectBrand('ASICS')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide" data-brand="Balenciaga"><img src="assets/brand-balenciaga.jpg" alt="Balenciaga fashion campaign"><div class="brandSlideCopy"><small>FEATURED BRAND</small><h1>BALENCIAGA</h1><p>AN ICON OF MODERN STYLE.</p><button onclick="selectBrand('Balenciaga')">SHOP NOW&nbsp; →</button></div></article>
+ </div>
+ <button class="sliderArrow prev" aria-label="Previous brand" onclick="moveBrandSlide(-1)">‹</button><button class="sliderArrow next" aria-label="Next brand" onclick="moveBrandSlide(1)">›</button>
+ <div class="sliderDots"><button class="active" aria-label="Slide 1" onclick="showBrandSlide(0)"></button><button aria-label="Slide 2" onclick="showBrandSlide(1)"></button><button aria-label="Slide 3" onclick="showBrandSlide(2)"></button><button aria-label="Slide 4" onclick="showBrandSlide(3)"></button></div>
+</section>
 <section class="storyBlock" id="story"><div class="eyebrow">THE SOLEVA STORY</div><h1 data-i18n="storyHeading">THE ART OF EVERY STEP.</h1><p data-i18n="storyBody">SOLEVA brings together a considered selection of sneakers and streetwear for people who make every step their own. Discover standout styles, trusted names, and everyday icons — all in one place.</p><button class="btn storyCta" onclick="document.querySelector('#brands').scrollIntoView({behavior:'smooth'})" data-i18n="explore">EXPLORE THE EDIT</button></section>
 <section class="brandCollection" id="brands"><div class="sectionTop"><h2>SOLEVA BRAND COLLECTION</h2><p>DISCOVER YOUR BRAND</p></div><div class="brandGrid">
 <button class="brandCard" type="button" onclick="selectBrand('Adidas')"><img src="assets/brand-adidas.jpg" alt="Adidas collection" loading="lazy" decoding="async"><span>ADIDAS</span></button>
@@ -383,5 +412,18 @@ async function uploadPhotos(files){const urls=[];for(const file of files){const 
 document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));try{let images=d.imageUrls.split('\n').map(x=>x.trim()).filter(Boolean);if(f.elements.photos.files.length)images=[...images,...await uploadPhotos([...f.elements.photos.files])];const sizes=d.sizes.split(',').map(x=>Number(x.trim())).filter(x=>[40,41,42,43,44,45].includes(x));const payload={name:d.name,brand:d.brand,price:Number(d.price),category:d.category,description:d.description,images,sizes,stock:sizes.length};let result;if(d.id)result=await db.from('products').update(payload).eq('id',d.id);else result=await db.from('products').insert(payload);if(result.error)throw result.error;toast('Product saved');resetProductForm();await loadAdminProducts();document.querySelector('[data-tab="products"]').click()}catch(err){console.error(err);toast(err.message||'Could not save product')}});
 async function deleteProduct(id){if(!confirm('Delete this product?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)toast(error.message);else{toast('Product deleted');loadAdminProducts()}}
 (async()=>{renderBrands();setLang();document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.gender==='all'));await loadProducts();const {data}=await db.auth.getSession();if(data.session){const {data:ok}=await db.rpc('is_soleva_admin');if(ok){adminUser=data.session.user}}})();
+</script>
+<script>
+let activeBrandSlide=0,brandSlideTimer=null;
+function showBrandSlide(index){
+ const slides=[...document.querySelectorAll('.brandSlide')],dots=[...document.querySelectorAll('.sliderDots button')];
+ if(!slides.length)return;
+ activeBrandSlide=(index+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle('active',i===activeBrandSlide));
+ dots.forEach((d,i)=>d.classList.toggle('active',i===activeBrandSlide));
+}
+function moveBrandSlide(direction){showBrandSlide(activeBrandSlide+direction);restartBrandSlider();}
+function restartBrandSlider(){if(brandSlideTimer)clearInterval(brandSlideTimer);brandSlideTimer=setInterval(()=>showBrandSlide(activeBrandSlide+1),5500);}
+document.addEventListener('DOMContentLoaded',restartBrandSlider);
 </script>
 </body></html>
