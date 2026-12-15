@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
+<link rel="preconnect" href="https://media.gucci.com" crossorigin>
+<link rel="preconnect" href="https://image-cdn.hypb.st" crossorigin>
+<link rel="preconnect" href="https://www.thefashionisto.com" crossorigin>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111">
 <title>SOLEVA — The Art of Every Step</title>
 <meta name="description" content="Discover the SOLEVA sneaker edit. Premium streetwear, curated sneakers, and everyday icons.">
@@ -236,31 +239,166 @@
 .be-alexander-mcqueen .beHero{background:linear-gradient(120deg,#050505,#4b4b4b 58%,#111)!important}
 .be-pull-bear .beHero{background:linear-gradient(120deg,#d7d3ca,#77766f 55%,#282828)!important}
 
+
+
+/* Final reference-matched SOLEVA storefront */
+body{background:#090909!important;color:#f7f7f7!important}
+.solevaHeader{height:72px;padding:0 2.5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#080808!important;border-bottom:1px solid #242424;position:sticky;top:0;z-index:50}
+.solevaHeader .menuToggle{display:none}
+.solevaHeader .navlinks{justify-self:start;gap:28px}
+.solevaHeader .navlinks a{color:#eee;font-size:13px}
+.solevaHeader .navlinks a.active{border-bottom:2px solid #d7b77b;padding-bottom:8px}
+.solevaHeader .wordmark{justify-self:center;color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:35px;line-height:.9}
+.solevaHeader .wordmark small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:5px}
+.solevaHeader .headerActions{justify-self:end;display:flex;gap:14px;align-items:center}
+.solevaHeader .plain{color:#fff;font-size:17px}
+.brandSlider{position:relative;height:clamp(270px,25vw,390px);background:#080808;overflow:hidden}
+.brandSlides,.brandSlide{position:absolute;inset:0}
+.brandSlide{display:flex;align-items:stretch;opacity:0;visibility:hidden;transition:opacity .42s ease}
+.brandSlide.active{opacity:1;visibility:visible}
+.brandSlide>img{width:64%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.brandSlide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 38%,rgba(8,8,8,.45) 54%,#080808 75%);pointer-events:none}
+.brandSlideCopy{position:absolute;z-index:2;right:6%;top:50%;transform:translateY(-50%);width:34%;text-align:center;color:#fff}
+.brandSlideCopy small{letter-spacing:4px;color:#c8b38f;font-size:10px}
+.brandSlideCopy h1{font:400 clamp(26px,3.5vw,48px) Georgia,serif;letter-spacing:1px;margin:12px 0}
+.brandSlideCopy p{font-size:10px;letter-spacing:4px;color:#ddd;margin:0 0 24px}
+.brandSlideCopy button{background:transparent;border:1px solid #ddd;color:#fff;border-radius:28px;padding:10px 23px;font-size:12px;cursor:pointer}
+.sliderArrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #aaa;background:#1119;color:#fff;font-size:28px;cursor:pointer}
+.sliderArrow.prev{left:18px}.sliderArrow.next{right:18px}
+.sliderDots{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.sliderDots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#777;cursor:pointer}
+.sliderDots button.active{background:#fff;transform:scale(1.2)}
+.categoryBanners{width:95%;max-width:1600px;margin:16px auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.categoryBanner{height:clamp(120px,12vw,175px);position:relative;display:block;border-radius:13px;overflow:hidden;color:#fff;text-decoration:none;background:#222}
+.categoryBanner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82)}
+.categoryBanner span{position:absolute;left:9%;top:17%;display:flex;flex-direction:column;text-shadow:0 1px 5px #111}
+.categoryBanner b{font-size:clamp(22px,3vw,38px)}.categoryBanner small{font-size:clamp(14px,1.5vw,22px)}
+.categoryBanner em{font-size:12px;font-style:normal;margin-top:16px;text-decoration:underline;text-underline-offset:5px}
+.brandCollection{width:95%;max-width:1600px;margin:0 auto 50px}
+.brandCollection .sectionTop{margin-bottom:18px}.brandCollection .sectionTop h2{font-size:25px;letter-spacing:0}.brandCollection .sectionTop p{display:none}
+.brandGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}
+.brandCard{position:relative;overflow:hidden;border-radius:12px;background:#171717!important;aspect-ratio:1.05/1}
+.brandCard img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;filter:brightness(.86)}
+.brandCard span{position:absolute;left:8px;right:8px;top:10px;color:#fff;padding:0;text-shadow:0 2px 7px #000;font-size:clamp(10px,1vw,14px);font-weight:700;letter-spacing:1px}
+.brandCard:hover img{transform:scale(1.035);filter:brightness(1)}
+#shop{margin-top:52px}
+@media(max-width:760px){
+ .solevaHeader{height:60px;grid-template-columns:28px 1fr auto;padding:0 4%;gap:8px}
+ .solevaHeader .menuToggle{display:block}.solevaHeader .navlinks{display:none}
+ .solevaHeader .wordmark{font-size:26px}.solevaHeader .wordmark small{font-size:7px;letter-spacing:3px}
+ .solevaHeader .headerActions{gap:8px}.solevaHeader .headerActions .plain{font-size:14px;padding:4px}
+ .brandSlider{height:245px}.brandSlide>img{width:100%;object-position:35% center}
+ .brandSlide:after{background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.76))}
+ .brandSlideCopy{right:4%;width:47%}.brandSlideCopy h1{font-size:23px}
+ .brandSlideCopy p{font-size:8px;letter-spacing:2px;margin-bottom:15px}
+ .brandSlideCopy small{font-size:8px;letter-spacing:2px}.brandSlideCopy button{font-size:10px;padding:8px 15px}
+ .sliderArrow{width:30px;height:30px;font-size:22px}.sliderArrow.prev{left:8px}.sliderArrow.next{right:8px}
+ .categoryBanners{width:94%;gap:9px;margin:10px auto 20px}
+ .categoryBanner{height:112px;border-radius:9px}.categoryBanner span{left:7%;top:17%}
+ .categoryBanner b{font-size:20px}.categoryBanner small{font-size:13px}.categoryBanner em{font-size:10px;margin-top:9px}
+ .brandCollection{width:94%}.brandGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .brandCard{aspect-ratio:1.1/1}.brandCard span{font-size:11px;top:8px}
+}
+
+/* Header and reference layout corrections */
+.header.solevaHeader{height:72px;padding:0 2.5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#080808!important;border-bottom:1px solid #252525;position:sticky;top:0;z-index:50}
+.solevaHeader .menuToggle{display:none}
+.solevaHeader .navlinks{justify-self:start;display:flex;align-items:center;gap:28px}
+.solevaHeader .navlinks a{color:#eee;text-decoration:none;font-size:14px;white-space:nowrap}
+.solevaHeader .navlinks a.active{border-bottom:1px solid #fff;padding-bottom:8px}
+.solevaHeader .wordmark{justify-self:center;color:#fff;text-decoration:none;font:38px Georgia,serif;letter-spacing:1px;line-height:.85}
+.solevaHeader .wordmark small{display:block;font:9px Arial,sans-serif;letter-spacing:4px;text-align:center;margin-top:6px}
+.solevaHeader .headerActions{justify-self:end;display:flex;align-items:center;gap:13px}
+.solevaHeader .plain{color:#fff;font-size:19px;padding:3px;background:none;border:0;cursor:pointer}
+.brandSlider{height:clamp(280px,25vw,380px)}
+.brandSlide{display:block}
+.brandSlide>img{position:absolute;left:0;top:0;width:66%;height:100%;object-fit:cover;object-position:center 35%}
+.brandSlide:after{background:linear-gradient(90deg,transparent 37%,rgba(8,8,8,.25) 51%,#080808 70%)}
+.brandSlideCopy{right:4%;width:34%;text-align:center}
+.brandSlideCopy h1{font-family:Arial,sans-serif;font-weight:500;letter-spacing:2px}
+.categoryBanners{margin-top:16px}
+.brandGrid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}
+.brandCard{min-width:0}
+.brandCard img{display:block;width:100%;height:100%;object-fit:cover}
+.brandCard span{position:absolute;top:12px;left:10px;right:10px;color:white;text-shadow:0 2px 8px #000}
+@media(max-width:760px){
+ .header.solevaHeader{height:62px;grid-template-columns:28px 1fr auto;padding:0 3%;gap:8px}
+ .solevaHeader .menuToggle{display:block}
+ .solevaHeader .navlinks{display:none}
+ .solevaHeader .navlinks.mobileOpen{display:flex;position:absolute;top:62px;left:0;right:0;padding:18px;background:#090909;flex-direction:column;align-items:flex-start;z-index:60}
+ .solevaHeader .wordmark{font-size:27px}
+ .solevaHeader .wordmark small{font-size:7px;letter-spacing:3px}
+ .solevaHeader .headerActions{gap:6px}
+ .solevaHeader .plain{font-size:15px}
+ .brandSlider{height:245px}
+ .brandSlide>img{width:100%;object-position:34% center}
+ .brandSlide:after{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.78))}
+ .brandSlideCopy{right:4%;width:47%}
+ .brandSlideCopy h1{font-size:22px}
+ .categoryBanners{grid-template-columns:1fr 1fr}
+ .brandGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* SOLEVA admin readability fix */
+#adminModal .dialog{color:#111!important;background:#fff!important}
+#adminModal .dialog h3,#adminModal .adminRow,#adminModal .adminRow b,#adminModal .adminRow span,#adminModal .adminRow div{color:#111!important}
+#adminModal .adminRow .muted{color:#555!important}
+#adminModal .adminRow .status{color:#222!important;background:#eee!important}
+#adminModal .adminRow select{color:#111!important;background:#fff!important;border:1px solid #ccc!important}
+#adminModal .adminTabs button{color:#111;background:#fff}
+#adminModal .adminTabs button.active{color:#fff;background:#111}
+
+/* SOLEVA admin readability fix v2 */
+#adminModal .dialog,#adminModal .dialog *{opacity:1!important;filter:none!important;text-shadow:none!important;color:#111!important}
+#adminModal .dialog{background:#fff!important}
+#adminModal .adminTabs button.active{background:#111!important;color:#fff!important}
+#adminModal .adminRow .status{background:#eee!important;color:#111!important}
+#adminModal .adminRow select{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
+#adminModal .adminRow button{background:#fff!important;color:#111!important}
+
+/* Fix contrast in every white modal across the storefront */
+.modal .dialog{color:#171717!important;background:#fff!important}
+.modal .dialog :not(button):not(.btn):not(.size){color:#171717!important}
+.modal .dialog .muted,.modal .dialog .productDescription{color:#666!important}
+.modal .dialog input,.modal .dialog textarea,.modal .dialog select{color:#171717!important;-webkit-text-fill-color:#171717!important;background:#fff!important}
+.modal .dialog .notice{color:#555!important}
+.modal .dialog .size.selected{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.modal .dialog .size.sold{color:#888!important;-webkit-text-fill-color:#888!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="announcement" id="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER 5,000 EGP · SOLEVA</div>
-<header class="header"><nav class="navlinks"><a href="#shop" data-i18n="shop">SHOP</a><a href="#about" data-i18n="story">OUR STORY</a></nav><div class="wordmark">SOLEVA</div><div class="headerActions"><button class="plain" id="langToggle">عربي</button><button class="plain" onclick="openCart()"><span data-i18n="bag">BAG</span> (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero" aria-label="SOLEVA campaign"><div class="heroVisual"><img src="assets/soleva-hero-wide.jpg" alt="SOLEVA premium sneaker and streetwear campaign" fetchpriority="high"></div></section>
+<header class="header solevaHeader"><button class="plain menuToggle" aria-label="Menu" onclick="document.querySelector('.navlinks').classList.toggle('mobileOpen')">☰</button><nav class="navlinks"><a href="#top" class="active" onclick="closeMobileNav()">Home</a><a href="#shop" onclick="filterByGender('men')">Men</a><a href="#shop" onclick="filterByGender('women')">Women</a><a href="#brands" onclick="closeMobileNav()">Brands</a><a href="#shop" onclick="filterByGender('all')">Collections</a></nav><a class="wordmark" href="#top">SOLEVA<small>SNEAKER STORE</small></a><div class="headerActions"><button class="plain" aria-label="Search" onclick="document.querySelector('#searchInput').focus()">⌕</button><button class="plain" aria-label="Account" onclick="openAdminLogin()">♙</button><button class="plain" onclick="openCart()" aria-label="Shopping bag">♧ <span id="cartCount">0</span></button><button class="plain" id="langToggle">EN⌄</button></div></header>
+<section class="brandSlider" id="top" aria-label="Featured fashion brands">
+ <div class="brandSlides">
+  <article class="brandSlide active"><img fetchpriority="high" decoding="async" src="https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1709658113/798785_AADU0_9094_001_100_0000_Light-Baskets-Screener-pour-homme.jpg" alt="Gucci Screener sneakers"><div class="brandSlideCopy"><small>THE NEW SEASON</small><h1>GUCCI</h1><p>AN ICON OF ITALIAN STYLE</p><button onclick="selectBrand('Gucci')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide"><img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0603/3031/1875/files/main-square_7e9f50c9-e426-4b09-8198-6a6c3fea34c3_828x.jpg?=75&v=1702347809" alt="Alexander McQueen oversized sneakers"><div class="brandSlideCopy"><small>THE NEW SEASON</small><h1>ALEXANDER McQUEEN</h1><p>REBELLIOUS ELEGANCE</p><button onclick="selectBrand('Alexander McQueen')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide"><img loading="lazy" decoding="async" src="https://cdn.dsmcdn.com/mnresize/620/920/ty1534/product/media/images/prod/QC/20240910/12/c0b31119-39a8-3c86-814f-285c5baf6662/1_org_zoom.jpg" alt="Pull&Bear lace-up sneakers"><div class="brandSlideCopy"><small>THE NEW SEASON</small><h1>PULL&amp;BEAR</h1><p>OWN YOUR EVERYDAY</p><button onclick="selectBrand('Pull&Bear')">SHOP NOW&nbsp; →</button></div></article>
+  <article class="brandSlide"><img loading="lazy" decoding="async" src="https://nz.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-lv-trainer-sneaker--BM9U7PMI01_PM1_Side%20view.jpg" alt="Louis Vuitton sneakers"><div class="brandSlideCopy"><small>THE NEW SEASON</small><h1>LOUIS VUITTON</h1><p>THE ART OF TRAVEL</p><button onclick="selectBrand('Louis Vuitton')">SHOP NOW&nbsp; →</button></div></article>
+ </div>
+ <button class="sliderArrow prev" aria-label="Previous brand" onclick="moveBrandSlide(-1)">‹</button><button class="sliderArrow next" aria-label="Next brand" onclick="moveBrandSlide(1)">›</button>
+ <div class="sliderDots"><button class="active" aria-label="Slide 1" onclick="showBrandSlide(0)"></button><button aria-label="Slide 2" onclick="showBrandSlide(1)"></button><button aria-label="Slide 3" onclick="showBrandSlide(2)"></button><button aria-label="Slide 4" onclick="showBrandSlide(3)"></button></div>
+</section>
+<section class="categoryBanners">
+ <a class="categoryBanner" href="#shop" onclick="document.querySelector('[data-gender=men]').click()"><img loading="lazy" decoding="async" src="https://assets.adidas.com/images/w_1880%2Cf_auto%2Cq_auto/3bbecbdf584e40398446a8bf0117cf62_9366/B75806_01_standard.jpg" alt="Adidas Samba sneakers for men"><span><b>Men</b><small>Collection</small><em>Shop Now&nbsp; →</em></span></a>
+ <a class="categoryBanner" href="#shop" onclick="document.querySelector('[data-gender=women]').click()"><img loading="lazy" decoding="async" src="https://www.asics.co.in/media/catalog/product/1/0/1011b867_101_sr_rt_glb-base.jpg?auto=webp&fit=cover&format=pjpg" alt="ASICS Gel Kayano sneakers for women"><span><b>Women</b><small>Collection</small><em>Shop Now&nbsp; →</em></span></a>
+</section>
 <section class="storyBlock" id="story"><div class="eyebrow">THE SOLEVA STORY</div><h1 data-i18n="storyHeading">THE ART OF EVERY STEP.</h1><p data-i18n="storyBody">SOLEVA brings together a considered selection of sneakers and streetwear for people who make every step their own. Discover standout styles, trusted names, and everyday icons — all in one place.</p><button class="btn storyCta" onclick="document.querySelector('#brands').scrollIntoView({behavior:'smooth'})" data-i18n="explore">EXPLORE THE EDIT</button></section>
-<section class="brandCollection" id="brands"><div class="sectionTop"><h2>SOLEVA BRAND COLLECTION</h2><p>DISCOVER YOUR BRAND</p></div><div class="brandGrid">
-<button class="brandCard" type="button" onclick="selectBrand('Adidas')"><img src="assets/brand-adidas.jpg" alt="Adidas collection" loading="lazy" decoding="async"><span>ADIDAS</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('Nike')"><img src="assets/brand-nike.jpg" alt="Nike collection" loading="lazy" decoding="async"><span>NIKE</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('ASICS')"><img src="assets/brand-asics.jpg" alt="ASICS collection" loading="lazy" decoding="async"><span>ASICS</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('Balenciaga')"><img src="assets/brand-balenciaga.jpg" alt="Balenciaga collection" loading="lazy" decoding="async"><span>BALENCIAGA</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('Numeris')"><img src="assets/brand-numeris.jpg" alt="Numeris collection" loading="lazy" decoding="async"><span>NUMERIS</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('On Cloud')"><img src="assets/brand-on-cloud.jpg" alt="On Cloud collection" loading="lazy" decoding="async"><span>ON CLOUD</span></button>
-<button class="brandCard" type="button" onclick="selectBrand('Timberland')"><img src="assets/brand-timberland.jpg" alt="Timberland collection" loading="lazy" decoding="async"><span>TIMBERLAND</span></button>
-<button class="brandCard brandCardText brandNewBalance" type="button" onclick="selectBrand('New Balance')" aria-label="Explore New Balance"><span>NEW BALANCE</span></button>
-<button class="brandCard brandCardText brandGoldenGoose" type="button" onclick="selectBrand('Golden Goose')" aria-label="Explore Golden Goose"><span>GOLDEN GOOSE</span></button>
-<button class="brandCard brandCardText brandVans" type="button" onclick="selectBrand('Vans')" aria-label="Explore Vans"><span>VANS</span></button>
-<button class="brandCard brandCardText brandPuma" type="button" onclick="selectBrand('Puma')" aria-label="Explore Puma"><span>PUMA</span></button>
-<button class="brandCard brandCardText brandConverse" type="button" onclick="selectBrand('Converse')" aria-label="Explore Converse"><span>CONVERSE</span></button>
-<button class="brandCard brandCardText brandHoka" type="button" onclick="selectBrand('HOKA')" aria-label="Explore HOKA"><span>HOKA</span></button>
-<button class="brandCard brandCardText brandGucci" type="button" onclick="selectBrand('Gucci')" aria-label="Explore Gucci"><span>GUCCI</span></button>
-<button class="brandCard brandCardText brandMcQueen" type="button" onclick="selectBrand('Alexander McQueen')" aria-label="Explore Alexander McQueen"><span>ALEXANDER<br>McQUEEN</span></button>
-<button class="brandCard brandCardText brandPullBear" type="button" onclick="selectBrand('Pull&Bear')" aria-label="Explore Pull and Bear"><span>PULL&amp;BEAR</span></button>
+<section class="brandCollection" id="brands"><div class="sectionTop"><h2>Shop by Brand</h2><p>DISCOVER YOUR BRAND</p></div><div class="brandGrid">
+<button class="brandCard" type="button" onclick="selectBrand('Adidas')"><img src="https://assets.adidas.com/images/w_1880%2Cf_auto%2Cq_auto/3bbecbdf584e40398446a8bf0117cf62_9366/B75806_01_standard.jpg" alt="Adidas Samba sneakers" loading="lazy"><span>ADIDAS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Nike')"><img src="https://www.tike.gr/files/images/products/media/CW2/CW2288-111/images/CW2288-111.jpg.webp" alt="Nike Air Force 1 sneakers" loading="lazy"><span>NIKE</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('New Balance')"><img src="https://newbalance.ua/img/photos/photo49619.jpg" alt="New Balance 9060 sneakers" loading="lazy"><span>NEW BALANCE</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Timberland')"><img src="https://www.theshoemart.com/product_images/images/TIM/TB0A5Z2PL77-8.jpg" alt="Timberland Winsor Park sneakers" loading="lazy"><span>TIMBERLAND</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('On Cloud')"><img src="https://cairoshoes.com/cdn/shop/files/Untitled-design-120_1.png?v=1775662039&width=900" alt="On Cloud 5 sneakers" loading="lazy"><span>ON</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Vans')"><img src="https://palmisleskateshop.com/cdn/shop/files/VN000D3H_Y28_HEROcopy-Photoroom_2048x2048.png?v=1781022814" alt="Vans Old Skool sneakers" loading="lazy"><span>VANS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('ASICS')"><img src="https://www.asics.co.in/media/catalog/product/1/0/1011b867_101_sr_rt_glb-base.jpg?auto=webp&fit=cover&format=pjpg" alt="ASICS Gel Kayano sneakers" loading="lazy"><span>ASICS</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Balenciaga')"><img src="https://images.stockx.com/images/Balenciaga-Track-White-Product.jpg?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1698095365&w=700" alt="Balenciaga Track sneakers" loading="lazy"><span>BALENCIAGA</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Gucci')"><img src="https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1709658113/798785_AADU0_9094_001_100_0000_Light-Baskets-Screener-pour-homme.jpg" alt="Gucci Screener sneakers" loading="lazy"><span>GUCCI</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Alexander McQueen')"><img src="https://cdn.shopify.com/s/files/1/0603/3031/1875/files/main-square_7e9f50c9-e426-4b09-8198-6a6c3fea34c3_828x.jpg?=75&v=1702347809" alt="Alexander McQueen oversized sneakers" loading="lazy"><span>ALEXANDER McQUEEN</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Pull&Bear')"><img src="https://cdn.dsmcdn.com/mnresize/620/920/ty1534/product/media/images/prod/QC/20240910/12/c0b31119-39a8-3c86-814f-285c5baf6662/1_org_zoom.jpg" alt="Pull&Bear lace-up sneakers" loading="lazy"><span>PULL&amp;BEAR</span></button>
+<button class="brandCard" type="button" onclick="selectBrand('Louis Vuitton')"><img src="https://nz.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-lv-trainer-sneaker--BM9U7PMI01_PM1_Side%20view.jpg" alt="Louis Vuitton sneakers" loading="lazy"><span>LOUIS VUITTON</span></button>
 </div></section>
 
 <section id="brandExperience" class="brandExperience hidden" aria-label="Brand showroom">
@@ -289,13 +427,13 @@ document.getElementById('langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';se
 function renderBrands(){const strip=document.getElementById('brandStrip');if(!strip)return;strip.innerHTML=['ALL BRANDS',...BRANDS].map(b=>`<button class="brandChip ${brand===(b==='ALL BRANDS'?'all':b)?'active':''}" data-brand="${b==='ALL BRANDS'?'all':esc(b)}">${b}</button>`).join('');strip.querySelectorAll('.brandChip').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;renderBrands();renderProducts()});}
 
 const BRAND_EXPERIENCES={
- 'Adidas':{className:'be-adidas',kicker:'ORIGINALS / MODERN ICONS',headline:'ADIDAS',copy:'A clean gallery of sport heritage and everyday icons. Discover the silhouettes that move between culture and performance.',image:'assets/brand-adidas.jpg',tag:'THE ORIGINALS ROOM'},
- 'Nike':{className:'be-nike',kicker:'SPORT / CULTURE / MOVEMENT',headline:'NIKE',copy:'A high-energy space for bold design, performance attitude and street-ready icons.',image:'assets/brand-nike.jpg',tag:'THE PERFORMANCE WALL'},
- 'ASICS':{className:'be-asics',kicker:'ENGINEERED FOR MOVEMENT',headline:'ASICS',copy:'Technical forms, considered details and comfort-led design in a cool, precision-inspired gallery.',image:'assets/brand-asics.jpg',tag:'THE PERFORMANCE LAB'},
- 'Balenciaga':{className:'be-balenciaga',kicker:'AVANT-GARDE / LUXURY',headline:'BALENCIAGA',copy:'A brutalist showroom for sculptural proportions, statement silhouettes and modern luxury.',image:'assets/brand-balenciaga.jpg',tag:'THE ARCHIVE ROOM'},
+ 'Adidas':{className:'be-adidas',kicker:'ORIGINALS / MODERN ICONS',headline:'ADIDAS',copy:'A clean gallery of sport heritage and everyday icons. Discover the silhouettes that move between culture and performance.',image:'https://assets.adidas.com/images/w_1880%2Cf_auto%2Cq_auto/3bbecbdf584e40398446a8bf0117cf62_9366/B75806_01_standard.jpg',tag:'THE ORIGINALS ROOM'},
+ 'Nike':{className:'be-nike',kicker:'SPORT / CULTURE / MOVEMENT',headline:'NIKE',copy:'A high-energy space for bold design, performance attitude and street-ready icons.',image:'https://www.tike.gr/files/images/products/media/CW2/CW2288-111/images/CW2288-111.jpg.webp',tag:'THE PERFORMANCE WALL'},
+ 'ASICS':{className:'be-asics',kicker:'ENGINEERED FOR MOVEMENT',headline:'ASICS',copy:'Technical forms, considered details and comfort-led design in a cool, precision-inspired gallery.',image:'https://www.asics.co.in/media/catalog/product/1/0/1011b867_101_sr_rt_glb-base.jpg?auto=webp&fit=cover&format=pjpg',tag:'THE PERFORMANCE LAB'},
+ 'Balenciaga':{className:'be-balenciaga',kicker:'AVANT-GARDE / LUXURY',headline:'BALENCIAGA',copy:'A brutalist showroom for sculptural proportions, statement silhouettes and modern luxury.',image:'https://images.stockx.com/images/Balenciaga-Track-White-Product.jpg?auto=compress&bg=FFFFFF&dpr=2&fit=fill&fm=webp&h=500&q=90&trim=color&updated_at=1698095365&w=700',tag:'THE ARCHIVE ROOM'},
  'Numeris':{className:'be-numeris',kicker:'CONTEMPORARY / SELECT',headline:'NUMERIS',copy:'A refined, dark gallery with warm metallic details and a focus on distinctive everyday design.',image:'assets/brand-numeris.jpg',tag:'THE PRIVATE EDIT'},
- 'On Cloud':{className:'be-on-cloud',kicker:'LIGHTNESS / PRECISION',headline:'ON CLOUD',copy:'An airy, minimal showroom inspired by lightness, movement and thoughtful engineering.',image:'assets/brand-on-cloud.jpg',tag:'THE LIGHTNESS STUDIO'},
- 'Timberland':{className:'be-timberland',kicker:'OUTDOOR / ORIGINAL',headline:'TIMBERLAND',copy:'Warm timber tones, tactile materials and rugged classics made for the everyday outdoors.',image:'assets/brand-timberland.jpg',tag:'THE OUTDOOR ROOM'},
+ 'On Cloud':{className:'be-on-cloud',kicker:'LIGHTNESS / PRECISION',headline:'ON CLOUD',copy:'An airy, minimal showroom inspired by lightness, movement and thoughtful engineering.',image:'https://cairoshoes.com/cdn/shop/files/Untitled-design-120_1.png?v=1775662039&width=900',tag:'THE LIGHTNESS STUDIO'},
+ 'Timberland':{className:'be-timberland',kicker:'OUTDOOR / ORIGINAL',headline:'TIMBERLAND',copy:'Warm timber tones, tactile materials and rugged classics made for the everyday outdoors.',image:'https://www.theshoemart.com/product_images/images/TIM/TB0A5Z2PL77-8.jpg',tag:'THE OUTDOOR ROOM'},
  'New Balance':{className:'be-new-balance',kicker:'GREY DAYS / GREAT DAYS',headline:'NEW BALANCE',copy:'A material-led gallery celebrating understated design, layered textures and timeless comfort.',image:'',tag:'THE EVERYDAY ARCHIVE'},
  'Golden Goose':{className:'be-golden-goose',kicker:'ITALIAN / LIVED-IN LUXURY',headline:'GOLDEN GOOSE',copy:'A warm, editorial space for expressive details, individual character and lived-in luxury.',image:'',tag:'THE SIGNATURE EDIT'},
  'Vans':{className:'be-vans',kicker:'OFF THE WALL',headline:'VANS',copy:'A graphic, skate-inspired wall with checkerboard rhythm and effortless street classics.',image:'',tag:'THE SKATE WALL'},
@@ -322,13 +460,15 @@ function renderBrandExperience(name){
 function openBrandExperience(name){brand=name;gender='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender==='all'));renderBrands();renderBrandExperience(name);const view=document.getElementById('brandExperience');view.classList.remove('hidden');view.scrollTop=0;document.body.style.overflow='hidden';}
 function selectBrand(name){openBrandExperience(name);}
 
+function closeMobileNav(){document.querySelector('.navlinks')?.classList.remove('mobileOpen')}
+function filterByGender(value){gender=value;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender===value));closeMobileNav();renderProducts()}
 function filtered(){let q=document.getElementById('searchInput').value.toLowerCase(),sort=document.getElementById('sortSelect').value;let list=products.filter(p=>(gender==='all'||p.category===gender)&&(brand==='all'||(p.brand||'').toLowerCase()===brand.toLowerCase())&&(!q||`${p.name} ${p.brand} ${p.description}`.toLowerCase().includes(q)));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);return list}
 function renderProducts(){const list=filtered();document.getElementById('productGrid').innerHTML=list.length?list.map(p=>{let imgs=p.images||[],src=imgs[0]||'';return `<article class="product"><button type="button" class="productPhoto" onclick="showProduct('${p.id}')" aria-label="View details for ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:''}</button><div class="productInfo"><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><button type="button" class="productNameButton" onclick="showProduct('${p.id}')">${esc(p.name)}</button><div class="productPrice">${money(p.price)}</div><div class="productActions"><button type="button" onclick="showProduct('${p.id}')">VIEW PRODUCT</button><button type="button" class="secondary" onclick="showProduct('${p.id}')">QUICK VIEW</button></div></div></article>`}).join(''):`<div class="empty">${t('empty')}</div>`}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.gender;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));function refreshCollectionViews(){renderProducts();if(!document.getElementById('brandExperience').classList.contains('hidden')&&brand!=='all')renderBrandExperience(brand)}
 document.getElementById('searchInput').addEventListener('input',refreshCollectionViews);document.getElementById('sortSelect').addEventListener('change',refreshCollectionViews);
 async function loadProducts(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){console.error(error);toast('Could not load products. Apply the SOLEVA database setup SQL.');products=[]}else{products=(data||[]).map(p=>({...p,images:Array.isArray(p.images)?p.images:[],sizes:Array.isArray(p.sizes)?p.sizes:[40,41,42,43,44,45]}))}renderProducts();if(!document.getElementById('brandExperience').classList.contains('hidden')&&brand!=='all')renderBrandExperience(brand)}
 function openModal(id){const el=document.getElementById(id);if(!el)return;el.classList.add('show');document.body.style.overflow='hidden'}function closeModal(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('show');if(!document.querySelector('.modal.show'))document.body.style.overflow=document.getElementById('brandExperience')&&!document.getElementById('brandExperience').classList.contains('hidden')?'hidden':''}document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=[...document.querySelectorAll('.modal.show')];if(opened.length)opened.forEach(m=>closeModal(m.id));else if(!document.getElementById('brandExperience').classList.contains('hidden'))closeBrandExperience()}});
-function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;activeProduct=p;selectedSize=(p.sizes||[])[0]||40;const imgs=p.images||[];document.getElementById('productDetail').innerHTML=`<div class="productDetailGrid"><div class="productGallery">${imgs.length?`<img class="galleryMain" id="galleryMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">`:`<div class="galleryMain" style="display:grid;place-items:center;color:#777">Product photos coming soon</div>`}<div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===0?'active':''}" onclick="chooseImage(${i},this)" aria-label="View product photo ${i+1}"><img src="${esc(im)}" alt="${esc(p.name)} view ${i+1}"></button>`).join('')}</div></div><div class="productDetailInfo"><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><h2>${esc(p.name)}</h2><b class="productPriceLarge">${money(p.price)}</b><p class="productDescription">${esc(p.description||'A carefully selected SOLEVA piece.')}</p><b class="sizeHeading">SELECT SIZE (EU)</b><div class="sizes">${[40,41,42,43,44,45].map(s=>{let ok=(p.sizes||[]).includes(s);return `<button class="size ${ok&&s===selectedSize?'selected':''} ${ok?'':'sold'}" ${ok?`onclick="selectProductSize(${s},this)"`:'disabled'}>${s}${ok?'':'<small>OUT OF STOCK</small>'}</button>`}).join('')}</div><button class="btn" style="width:100%" ${p.sizes?.length?'':'disabled'} onclick="addCart('${p.id}')">ADD TO BAG</button><p class="muted" style="margin-top:18px">Secure order · Cash on delivery · Sizes EU 40–45</p></div></div>`;openModal('productModal')}
+function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;activeProduct=p;selectedSize=(p.sizes||[])[0]||40;const imgs=p.images||[];document.getElementById('productDetail').innerHTML=`<div class="productDetailGrid"><div class="productGallery">${imgs.length?`<img loading="lazy" decoding="async" class="galleryMain" id="galleryMain" src="${esc(imgs[0])}" alt="${esc(p.name)}">`:`<div class="galleryMain" style="display:grid;place-items:center;color:#777">Product photos coming soon</div>`}<div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===0?'active':''}" onclick="chooseImage(${i},this)" aria-label="View product photo ${i+1}"><img loading="lazy" decoding="async" src="${esc(im)}" alt="${esc(p.name)} view ${i+1}"></button>`).join('')}</div></div><div class="productDetailInfo"><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><h2>${esc(p.name)}</h2><b class="productPriceLarge">${money(p.price)}</b><p class="productDescription">${esc(p.description||'A carefully selected SOLEVA piece.')}</p><b class="sizeHeading">SELECT SIZE (EU)</b><div class="sizes">${[40,41,42,43,44,45].map(s=>{let ok=(p.sizes||[]).includes(s);return `<button class="size ${ok&&s===selectedSize?'selected':''} ${ok?'':'sold'}" ${ok?`onclick="selectProductSize(${s},this)"`:'disabled'}>${s}${ok?'':'<small>OUT OF STOCK</small>'}</button>`}).join('')}</div><button class="btn" style="width:100%" ${p.sizes?.length?'':'disabled'} onclick="addCart('${p.id}')">ADD TO BAG</button><p class="muted" style="margin-top:18px">Secure order · Cash on delivery · Sizes EU 40–45</p></div></div>`;openModal('productModal')}
 function chooseImage(i,b){document.getElementById('galleryMain').src=activeProduct.images[i];document.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('active',x===b))}function selectProductSize(s,b){selectedSize=s;document.querySelectorAll('.size').forEach(x=>x.classList.toggle('selected',x===b))}
 function addCart(id){let p=products.find(x=>x.id===id);if(!p||!(p.sizes||[]).includes(selectedSize))return;let x=cart.find(x=>x.id===id&&x.size===selectedSize);if(x)x.qty++;else cart.push({id,size:selectedSize,qty:1});updateCart();closeModal('productModal');openCart()}
 function updateCart(){const count=cart.reduce((a,x)=>a+x.qty,0);document.getElementById('cartCount').textContent=count;const showroomCount=document.getElementById('beCartCount');if(showroomCount)showroomCount.textContent=count;document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cartLine"><div><b>${esc(p?.name)}</b><div class="muted">EU ${x.size} · Qty ${x.qty}</div></div><b>${money((p?.price||0)*x.qty)}</b><button class="plain" onclick="removeCart('${x.id}',${x.size})">×</button></div>`}).join(''):'<p class="muted">Your bag is empty.</p>';document.getElementById('cartTotal').textContent=money(cart.reduce((a,x)=>a+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0))}
@@ -383,5 +523,18 @@ async function uploadPhotos(files){const urls=[];for(const file of files){const 
 document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));try{let images=d.imageUrls.split('\n').map(x=>x.trim()).filter(Boolean);if(f.elements.photos.files.length)images=[...images,...await uploadPhotos([...f.elements.photos.files])];const sizes=d.sizes.split(',').map(x=>Number(x.trim())).filter(x=>[40,41,42,43,44,45].includes(x));const payload={name:d.name,brand:d.brand,price:Number(d.price),category:d.category,description:d.description,images,sizes,stock:sizes.length};let result;if(d.id)result=await db.from('products').update(payload).eq('id',d.id);else result=await db.from('products').insert(payload);if(result.error)throw result.error;toast('Product saved');resetProductForm();await loadAdminProducts();document.querySelector('[data-tab="products"]').click()}catch(err){console.error(err);toast(err.message||'Could not save product')}});
 async function deleteProduct(id){if(!confirm('Delete this product?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)toast(error.message);else{toast('Product deleted');loadAdminProducts()}}
 (async()=>{renderBrands();setLang();document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.gender==='all'));await loadProducts();const {data}=await db.auth.getSession();if(data.session){const {data:ok}=await db.rpc('is_soleva_admin');if(ok){adminUser=data.session.user}}})();
+</script>
+<script>
+let activeBrandSlide=0,brandSlideTimer=null;
+function showBrandSlide(index){
+ const slides=[...document.querySelectorAll('.brandSlide')],dots=[...document.querySelectorAll('.sliderDots button')];
+ if(!slides.length)return;
+ activeBrandSlide=(index+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle('active',i===activeBrandSlide));
+ dots.forEach((d,i)=>d.classList.toggle('active',i===activeBrandSlide));
+}
+function moveBrandSlide(direction){showBrandSlide(activeBrandSlide+direction);restartBrandSlider();}
+function restartBrandSlider(){if(brandSlideTimer)clearInterval(brandSlideTimer);brandSlideTimer=setInterval(()=>showBrandSlide(activeBrandSlide+1),4200);}
+document.addEventListener('DOMContentLoaded',restartBrandSlider);
 </script>
 </body></html>
