@@ -49,6 +49,31 @@
  .productDetailInfo{padding:4px 2px 10px}
 }
 
+
+.brandCardNew .brandTile{display:grid;place-items:center;width:100%;aspect-ratio:1.27/1;border-radius:15px;overflow:hidden;transition:transform .3s,filter .3s}
+.brandCardNew:hover .brandTile{transform:translateY(-3px);filter:brightness(.92)}
+.brandTile>span{font-family:Georgia,serif;font-size:clamp(20px,3vw,38px);font-weight:700;letter-spacing:3px;color:#fff;text-shadow:0 2px 20px #0008}
+.gucciTile{background:linear-gradient(135deg,#183d31 0%,#9b7a42 48%,#263c30 100%)}
+.mcqueenTile{background:linear-gradient(135deg,#080808 0%,#454545 50%,#111 100%)}
+.mcqueenTile>span{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(15px,2.2vw,27px);letter-spacing:2px;text-align:center}
+.pullbearTile{background:linear-gradient(135deg,#d8d4ca 0%,#77766f 100%)}
+.pullbearTile>span{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(18px,2.6vw,32px);letter-spacing:2px}
+.brandExperience{width:90%;max-width:1440px;margin:0 auto 48px}
+.brandExperienceVisual{min-height:330px;display:flex;align-items:end;padding:42px 5%;color:#fff;background:linear-gradient(120deg,#111,#555);position:relative;overflow:hidden}
+.brandExperienceVisual:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.08))}
+.brandExperienceCopy{position:relative;z-index:1;max-width:650px}
+.brandExperienceCopy h2{font-size:clamp(42px,8vw,92px);line-height:.95;letter-spacing:2px;margin:16px 0}
+.brandExperienceCopy p{font-size:13px;letter-spacing:1px;color:#eee}
+.brandExperienceBar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:13px 2px;font-size:9px;letter-spacing:1.5px}
+.brandExperience.gucci .brandExperienceVisual{background:linear-gradient(120deg,#173b2e,#9a7842 55%,#1a3027)}
+.brandExperience.alexander-mcqueen .brandExperienceVisual{background:linear-gradient(120deg,#050505,#4b4b4b 58%,#111)}
+.brandExperience.pull-bear .brandExperienceVisual{background:linear-gradient(120deg,#d7d3ca,#77766f 55%,#282828)}
+.brandExperience.adidas .brandExperienceVisual{background:linear-gradient(120deg,#dedede,#555)}
+.brandExperience.nike .brandExperienceVisual{background:linear-gradient(120deg,#090909,#4b1717)}
+.brandExperience.asics .brandExperienceVisual{background:linear-gradient(120deg,#bfc5ca,#25364a)}
+.brandExperience.balenciaga .brandExperienceVisual{background:linear-gradient(120deg,#111,#4b4b4b)}
+@media(max-width:650px){.brandExperience{width:92%;margin-bottom:35px}.brandExperienceVisual{min-height:250px;padding:28px 6%}.brandExperienceBar{font-size:8px}.brandTile>span{font-size:21px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -65,7 +90,11 @@
 <button class="brandCard" type="button" onclick="selectBrand('Numeris')"><img src="assets/brand-numeris.jpg" alt="Numeris collection" loading="lazy" decoding="async"><span>NUMERIS</span></button>
 <button class="brandCard" type="button" onclick="selectBrand('On Cloud')"><img src="assets/brand-on-cloud.jpg" alt="On Cloud collection" loading="lazy" decoding="async"><span>ON CLOUD</span></button>
 <button class="brandCard" type="button" onclick="selectBrand('Timberland')"><img src="assets/brand-timberland.jpg" alt="Timberland collection" loading="lazy" decoding="async"><span>TIMBERLAND</span></button>
+<button class="brandCard brandCardNew" type="button" onclick="selectBrand('Gucci')"><div class="brandTile gucciTile"><span>GUCCI</span></div><span>GUCCI</span></button>
+<button class="brandCard brandCardNew" type="button" onclick="selectBrand('Alexander McQueen')"><div class="brandTile mcqueenTile"><span>ALEXANDER<br>McQUEEN</span></div><span>ALEXANDER McQUEEN</span></button>
+<button class="brandCard brandCardNew" type="button" onclick="selectBrand('Pull&Bear')"><div class="brandTile pullbearTile"><span>PULL&amp;BEAR</span></div><span>PULL&amp;BEAR</span></button>
 </div></section>
+<section class="brandExperience hidden" id="brandExperience" aria-live="polite"><div class="brandExperienceVisual"><div class="brandExperienceCopy"><div class="eyebrow">THE BRAND EDIT</div><h2 id="brandExperienceName">GUCCI</h2><p id="brandExperienceDescription">Discover the collection.</p></div></div><div class="brandExperienceBar"><span id="brandExperienceCaption">CURATED BY SOLEVA</span><button class="plain" type="button" onclick="clearBrand()">VIEW ALL BRANDS ×</button></div></section>
 <section class="section" id="shop"><div class="sectionTop"><h2 data-i18n="collection">THE COLLECTION</h2><p data-i18n="curated">CURATED FOR EVERY STEP</p></div><div class="toolbar"><div class="filters"><button class="filter active" data-gender="all" data-i18n="all">ALL</button><button class="filter" data-gender="men" data-i18n="men">MEN</button><button class="filter" data-gender="women" data-i18n="women">WOMEN</button></div><div class="tools"><input id="searchInput" type="search" placeholder="Search products or brands"><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></div><div class="productGrid" id="productGrid"><div class="empty">Loading SOLEVA collection…</div></div></section>
 <section class="features" id="about"><div><b data-i18n="selected">CAREFULLY SELECTED</b><p data-i18n="selectedDesc">A considered selection to complete your style.</p></div><div><b data-i18n="easy">EASY ORDERING</b><p data-i18n="easyDesc">A simple checkout with cash on delivery.</p></div><div><b data-i18n="everyday">MADE FOR EVERYDAY</b><p data-i18n="everydayDesc">Your next step starts with SOLEVA.</p></div></section>
 <footer class="footer"><div class="footerCol"><div class="wordmark">SOLEVA</div><p>STEP INTO YOUR STYLE.</p></div><div class="footerCol"><b style="font-size:10px;letter-spacing:1px">CONTACT</b><p>soleva.store@gmail.com</p><p>© SOLEVA 2026</p><span class="adminTrigger" onclick="openAdminLogin()">STORE ADMINISTRATION · ADMIN LOGIN</span></div></footer>
@@ -79,7 +108,7 @@
 const SUPABASE_URL='https://bhzjgjnzgdzyinxfabmv.supabase.co';
 const SUPABASE_KEY='sb_publishable_Fvb_JXFVwp_qrf_TLXwNiQ_lLNQ08nT';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const BRANDS=['Adidas','Nike','Balenciaga','ASICS','On Cloud','Numeris','Timberland','New Balance','Golden Goose','Vans','Puma','Converse','HOKA','Salomon'];
+const BRANDS=['Adidas','Nike','Balenciaga','ASICS','On Cloud','Numeris','Timberland','New Balance','Golden Goose','Vans','Puma','Converse','HOKA','Gucci','Alexander McQueen','Pull&Bear'];
 const TXT={en:{shop:'SHOP',story:'OUR STORY',bag:'BAG',heroDesc:'A considered edit of sneakers and streetwear. Distinctive pieces, made to move with your style.',storyHeading:'THE ART OF EVERY STEP.',storyBody:'SOLEVA brings together a considered selection of sneakers and streetwear for people who make every step their own. Discover standout styles, trusted names, and everyday icons — all in one place.',explore:'EXPLORE THE EDIT',collection:'THE COLLECTION',curated:'CURATED FOR EVERY STEP',all:'ALL',men:'MEN',women:'WOMEN',selected:'CAREFULLY SELECTED',selectedDesc:'A considered selection to complete your style.',easy:'EASY ORDERING',easyDesc:'A simple checkout with cash on delivery.',everyday:'MADE FOR EVERYDAY',everydayDesc:'Your next step starts with SOLEVA.',yourBag:'YOUR BAG',checkout:'CONTINUE TO CHECKOUT',completeOrder:'COMPLETE YOUR ORDER',fullName:'FULL NAME',phone:'MOBILE NUMBER',city:'CITY / GOVERNORATE',address:'FULL ADDRESS',codNote:'Payment method: Cash on Delivery. Pay when your order arrives.',placeOrder:'PLACE ORDER',search:'Search products or brands',empty:'No products found. Check back soon.'},ar:{shop:'المتجر',story:'قصتنا',bag:'الحقيبة',heroDesc:'اختيارات مميزة من السنيكرز والستريت وير. قطع مختلفة تكمل أسلوبك في كل خطوة.',storyHeading:'كل خطوة ليها حكاية.',storyBody:'في SOLEVA بنجمعلك اختيارات مميزة من السنيكرز والستريت وير، من أسماء بتحبها وستايلات تكمل شخصيتك. اكتشف مجموعتنا وخلي كل خطوة تعبر عنك.',explore:'اكتشف المجموعة',collection:'المجموعة',curated:'اختيارات لكل خطوة',all:'الكل',men:'رجالي',women:'حريمي',selected:'اختيارات بعناية',selectedDesc:'مجموعة مختارة تكمل أسلوبك.',easy:'طلب سهل',easyDesc:'اطلب بسهولة وادفع عند الاستلام.',everyday:'لكل يوم',everydayDesc:'خطوتك الجاية تبدأ مع SOLEVA.',yourBag:'حقيبتك',checkout:'إتمام الطلب',completeOrder:'تأكيد بيانات الطلب',fullName:'الاسم بالكامل',phone:'رقم الموبايل',city:'المحافظة / المدينة',address:'العنوان بالتفصيل',codNote:'طريقة الدفع: الدفع عند الاستلام. ادفع عند وصول طلبك.',placeOrder:'تأكيد الطلب',search:'ابحث عن منتج أو براند',empty:'لا توجد منتجات حالياً.'}};
 let lang='en',products=[],cart=[],gender='all',brand='all',selectedSize=40,activeProduct=null,adminUser=null;
 const t=k=>TXT[lang][k]||k;const money=n=>Number(n||0).toLocaleString('en-US')+' EGP';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,7 +116,20 @@ function toast(s){const el=document.getElementById('toast');el.textContent=s;el.
 function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langToggle').textContent=lang==='ar'?'EN':'عربي';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(el.tagName==='INPUT')el.placeholder=t(k);else if(el.tagName==='LABEL'&&el.firstChild)el.firstChild.textContent=t(k)+' ';else el.textContent=t(k)});document.getElementById('searchInput').placeholder=t('search');renderProducts()}
 document.getElementById('langToggle').onclick=()=>{lang=lang==='en'?'ar':'en';setLang()};
 function renderBrands(){const strip=document.getElementById('brandStrip');if(!strip)return;strip.innerHTML=['ALL BRANDS',...BRANDS].map(b=>`<button class="brandChip ${brand===(b==='ALL BRANDS'?'all':b)?'active':''}" data-brand="${b==='ALL BRANDS'?'all':esc(b)}">${b}</button>`).join('');strip.querySelectorAll('.brandChip').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;renderBrands();renderProducts()});}
-function selectBrand(name){brand=name;gender='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender==='all'));renderBrands();renderProducts();document.querySelector('#shop').scrollIntoView({behavior:'smooth'});}
+function brandSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function selectBrand(name){
+ brand=name;gender='all';
+ document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender==='all'));
+ renderBrands();renderProducts();
+ const panel=document.getElementById('brandExperience');
+ panel.className='brandExperience '+brandSlug(name);
+ document.getElementById('brandExperienceName').textContent=name.toUpperCase();
+ document.getElementById('brandExperienceDescription').textContent='Explore the '+name+' edit, selected by SOLEVA.';
+ document.getElementById('brandExperienceCaption').textContent='NOW VIEWING · '+name.toUpperCase();
+ panel.classList.remove('hidden');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearBrand(){brand='all';document.getElementById('brandExperience').classList.add('hidden');renderBrands();renderProducts();document.querySelector('#shop').scrollIntoView({behavior:'smooth'});}
 function filtered(){let q=document.getElementById('searchInput').value.toLowerCase(),sort=document.getElementById('sortSelect').value;let list=products.filter(p=>(gender==='all'||p.category===gender)&&(brand==='all'||(p.brand||'').toLowerCase()===brand.toLowerCase())&&(!q||`${p.name} ${p.brand} ${p.description}`.toLowerCase().includes(q)));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);return list}
 function renderProducts(){const list=filtered();document.getElementById('productGrid').innerHTML=list.length?list.map(p=>{let imgs=p.images||[],src=imgs[0]||'';return `<article class="product"><button type="button" class="productPhoto" onclick="showProduct('${p.id}')" aria-label="View details for ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:''}</button><div class="productInfo"><div class="brandName">${esc(p.brand||'SOLEVA SELECT')}</div><button type="button" class="productNameButton" onclick="showProduct('${p.id}')">${esc(p.name)}</button><div class="productPrice">${money(p.price)}</div><div class="productActions"><button type="button" onclick="showProduct('${p.id}')">VIEW PRODUCT</button><button type="button" class="secondary" onclick="showProduct('${p.id}')">QUICK VIEW</button></div></div></article>`}).join(''):`<div class="empty">${t('empty')}</div>`}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.gender;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderProducts()}));document.getElementById('searchInput').addEventListener('input',renderProducts);document.getElementById('sortSelect').addEventListener('change',renderProducts);
