@@ -296,12 +296,52 @@ body{background:#090909!important;color:#f7f7f7!important}
  .brandCollection{width:94%}.brandGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .brandCard{aspect-ratio:1.1/1}.brandCard span{font-size:11px;top:8px}
 }
+
+/* Header and reference layout corrections */
+.header.solevaHeader{height:72px;padding:0 2.5%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#080808!important;border-bottom:1px solid #252525;position:sticky;top:0;z-index:50}
+.solevaHeader .menuToggle{display:none}
+.solevaHeader .navlinks{justify-self:start;display:flex;align-items:center;gap:28px}
+.solevaHeader .navlinks a{color:#eee;text-decoration:none;font-size:14px;white-space:nowrap}
+.solevaHeader .navlinks a.active{border-bottom:1px solid #fff;padding-bottom:8px}
+.solevaHeader .wordmark{justify-self:center;color:#fff;text-decoration:none;font:38px Georgia,serif;letter-spacing:1px;line-height:.85}
+.solevaHeader .wordmark small{display:block;font:9px Arial,sans-serif;letter-spacing:4px;text-align:center;margin-top:6px}
+.solevaHeader .headerActions{justify-self:end;display:flex;align-items:center;gap:13px}
+.solevaHeader .plain{color:#fff;font-size:19px;padding:3px;background:none;border:0;cursor:pointer}
+.brandSlider{height:clamp(280px,25vw,380px)}
+.brandSlide{display:block}
+.brandSlide>img{position:absolute;left:0;top:0;width:66%;height:100%;object-fit:cover;object-position:center 35%}
+.brandSlide:after{background:linear-gradient(90deg,transparent 37%,rgba(8,8,8,.25) 51%,#080808 70%)}
+.brandSlideCopy{right:4%;width:34%;text-align:center}
+.brandSlideCopy h1{font-family:Arial,sans-serif;font-weight:500;letter-spacing:2px}
+.categoryBanners{margin-top:16px}
+.brandGrid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px}
+.brandCard{min-width:0}
+.brandCard img{display:block;width:100%;height:100%;object-fit:cover}
+.brandCard span{position:absolute;top:12px;left:10px;right:10px;color:white;text-shadow:0 2px 8px #000}
+@media(max-width:760px){
+ .header.solevaHeader{height:62px;grid-template-columns:28px 1fr auto;padding:0 3%;gap:8px}
+ .solevaHeader .menuToggle{display:block}
+ .solevaHeader .navlinks{display:none}
+ .solevaHeader .navlinks.mobileOpen{display:flex;position:absolute;top:62px;left:0;right:0;padding:18px;background:#090909;flex-direction:column;align-items:flex-start;z-index:60}
+ .solevaHeader .wordmark{font-size:27px}
+ .solevaHeader .wordmark small{font-size:7px;letter-spacing:3px}
+ .solevaHeader .headerActions{gap:6px}
+ .solevaHeader .plain{font-size:15px}
+ .brandSlider{height:245px}
+ .brandSlide>img{width:100%;object-position:34% center}
+ .brandSlide:after{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.78))}
+ .brandSlideCopy{right:4%;width:47%}
+ .brandSlideCopy h1{font-size:22px}
+ .categoryBanners{grid-template-columns:1fr 1fr}
+ .brandGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="announcement" id="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER 5,000 EGP · SOLEVA</div>
-<header class="header"><nav class="navlinks"><a href="#shop" data-i18n="shop">SHOP</a><a href="#about" data-i18n="story">OUR STORY</a></nav><div class="wordmark">SOLEVA</div><div class="headerActions"><button class="plain" id="langToggle">عربي</button><button class="plain" onclick="openCart()"><span data-i18n="bag">BAG</span> (<span id="cartCount">0</span>)</button></div></header>
+<header class="header solevaHeader"><button class="plain menuToggle" aria-label="Menu" onclick="document.querySelector('.navlinks').classList.toggle('mobileOpen')">☰</button><nav class="navlinks"><a href="#top" class="active">Home</a><a href="#menCollection">Men</a><a href="#womenCollection">Women</a><a href="#brands">Brands</a><a href="#shop">Collections</a></nav><a class="wordmark" href="#top">SOLEVA<small>SNEAKER STORE</small></a><div class="headerActions"><button class="plain" aria-label="Search" onclick="document.querySelector('#searchInput').focus()">⌕</button><button class="plain" aria-label="Wishlist">♡</button><button class="plain" aria-label="Account" onclick="openAdminLogin()">♙</button><button class="plain" onclick="openCart()" aria-label="Shopping bag">♧ <span id="cartCount">0</span></button><button class="plain" id="langToggle">EN⌄</button></div></header>
 <section class="brandSlider" id="top" aria-label="Featured fashion brands">
  <div class="brandSlides">
   <article class="brandSlide active"><img src="https://media.gucci.com/content/DiaryArticleDouble_Small_640x408/1738138506/DiaryArticleDouble_GUCCI-SHOOT-DAY-20073-C_001_Default.jpg" alt="Gucci fashion editorial"><div class="brandSlideCopy"><small>THE NEW SEASON</small><h1>GUCCI</h1><p>AN ICON OF ITALIAN STYLE</p><button onclick="selectBrand('Gucci')">SHOP NOW&nbsp; →</button></div></article>
