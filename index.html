@@ -232,15 +232,34 @@ function buildWhatsAppOrder(f,items,total){
 }
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const f=Object.fromEntries(new FormData(e.target));
- const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return {product_id:x.id,name:p?.name,brand:p?.brand,size:x.size,quantity:x.qty,unit_price:p?.price}});
- const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);
- 
- const whatsappText=buildWhatsAppOrder(f,items,total);
- const whatsappUrl=`https://wa.me/${SOLEVA_WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
- cart=[];updateCart();closeModal('checkoutModal');e.target.reset();
- toast(lang==='ar'?'تم تسجيل الطلب. افتح واتساب واضغط إرسال لإبلاغ SOLEVA.':'Order saved. WhatsApp is opening; tap Send to notify SOLEVA.');
- window.location.href=whatsappUrl;
+ if(!cart.length){toast(lang==='ar'?'السلة فارغة.':'Your bag is empty.');return}
+ const form=e.target,submitButton=form.querySelector('button[type="submit"],button:not([type])');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent=lang==='ar'?'جارٍ حفظ الطلب...':'SAVING ORDER...'}
+ try{
+  const f=Object.fromEntries(new FormData(form));
+  const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return {product_id:x.id,name:p?.name,brand:p?.brand,size:x.size,quantity:x.qty,unit_price:p?.price}});
+  if(items.some(x=>!x.name||!Number.isFinite(Number(x.unit_price))))throw new Error('A product in your bag is no longer available. Please refresh and try again.');
+  const total=items.reduce((sum,x)=>sum+Number(x.unit_price)*x.quantity,0);
+  // Existing SOLEVA orders schema: city is included in the address field.
+  const {data:order,error}=await db.from('orders').insert({
+   customer_name:f.name.trim(),
+   phone:f.phone.trim(),
+   address:[f.city.trim(),f.address.trim()].filter(Boolean).join(' — '),
+   items,
+   total
+  }).select('id').single();
+  if(error)throw error;
+  const whatsappText=buildWhatsAppOrder(f,items,total);
+  const whatsappUrl=`https://wa.me/${SOLEVA_WHATSAPP}?text=${encodeURIComponent(whatsappText)}`;
+  cart=[];updateCart();closeModal('checkoutModal');form.reset();
+  toast(lang==='ar'?'تم حفظ طلبك. افتح واتساب واضغط إرسال لإبلاغ SOLEVA.':'Order saved successfully. WhatsApp is opening; tap Send to notify SOLEVA.');
+  window.location.href=whatsappUrl;
+ }catch(err){
+  console.error('SOLEVA checkout failed:',err);
+  toast(lang==='ar'?'لم نتمكن من حفظ الطلب. بيانات السلة ما زالت موجودة، حاول مرة أخرى.':'We could not save your order. Your bag is still here; please try again.');
+ }finally{
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=t('placeOrder')}
+ }
 });
 function openAdminLogin(){openModal('adminLogin')}
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const {data,error}=await db.auth.signInWithPassword({email:f.email,password:f.password});if(error){toast(error.message);return}const {data:ok,error:checkErr}=await db.rpc('is_soleva_admin');if(checkErr||!ok){await db.auth.signOut();toast('This account is not authorized as SOLEVA admin.');return}adminUser=data.user;closeModal('adminLogin');openAdmin();toast('Admin signed in')});
