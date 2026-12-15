@@ -154,6 +154,79 @@
 .be-puma,.be-converse,.be-hoka,.be-salomon{--be-bg:#17191a;--be-text:#fff;--be-hero:linear-gradient(130deg,#101112,#33383b 65%,#151718);--be-accent:#c9c9c9;--be-muted:#bcbcbc;--be-wall:linear-gradient(180deg,#292d30,#111);--be-card:rgba(255,255,255,.06);--be-card-line:rgba(255,255,255,.18);--be-photo:#eee;--be-button:#fff;--be-button-text:#111}
 @media(max-width:760px){.beHero{min-height:330px;padding:48px 6% 38px}.beHero h1{font-size:56px;letter-spacing:-2px}.beShelfWall{padding:38px 4% 45px}.beProductGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.beProduct{padding:8px}.beProduct button.bePhoto{height:165px}.beProductMeta b{font-size:11px}.beTop{padding:0 4%;height:58px}.beMark{font-size:15px;letter-spacing:4px}.beShelfTitle h2{font-size:14px}.beShelfTitle span{font-size:8px}}
 
+
+/* Reference-video direction: concrete wall + floating illuminated glass sneaker shelves */
+.beShelfWall{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:46px 6% 76px;
+  background-color:#777873;
+  background-image:
+    radial-gradient(ellipse at 18% 16%,rgba(255,255,255,.18),transparent 36%),
+    radial-gradient(ellipse at 82% 44%,rgba(0,0,0,.22),transparent 45%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),
+    linear-gradient(135deg,#777974,#555752 48%,#696b66);
+}
+.beShelfWall:before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%,transparent 88%,rgba(0,0,0,.18)),
+    repeating-linear-gradient(0deg,transparent 0 170px,rgba(20,22,20,.18) 171px 173px,transparent 174px 340px);
+}
+.beShelfTitle{border:0;padding:0 0 28px;margin:0 0 10px;color:var(--be-text)}
+.beShelfTitle h2{font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.beShelfTitle span{font-size:9px;letter-spacing:2px}
+.beProductGrid{display:block;position:relative;z-index:1}
+.beShelfRow{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;
+  position:relative;padding:20px 2% 55px;margin:0 0 30px;align-items:end;
+}
+.beShelfRow:after{
+  content:'';position:absolute;left:0;right:0;bottom:28px;height:9px;
+  background:linear-gradient(180deg,rgba(245,255,255,.9),rgba(118,224,211,.38) 35%,rgba(15,50,49,.7) 100%);
+  border-top:1px solid rgba(240,255,255,.9);
+  box-shadow:0 3px 5px rgba(0,0,0,.38),0 0 13px rgba(91,229,211,.34),0 8px 18px rgba(0,0,0,.22);
+  transform:perspective(300px) rotateX(4deg);pointer-events:none;
+}
+.beProduct{
+  position:relative;z-index:1;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;padding:0 8px 0!important;
+  backdrop-filter:none!important;min-width:0;
+}
+.beProduct:after{display:none!important}
+.beProduct button.bePhoto{
+  height:clamp(130px,19vw,230px);position:relative;border:0!important;
+  background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.28),transparent 62%)!important;
+  overflow:visible;padding:0 4px 14px;
+}
+.beProduct button.bePhoto:after{display:none}
+.bePhoto img{
+  object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 16px 9px rgba(0,0,0,.3));
+  transition:transform .35s,filter .35s;
+}
+.beProduct:hover .bePhoto img{transform:translateY(-9px) scale(1.06);filter:drop-shadow(0 22px 12px rgba(0,0,0,.4))}
+.beProductMeta{padding:10px 5px 0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.beProductMeta small{font-size:8px;letter-spacing:2px;color:rgba(255,255,255,.78)}
+.beProductMeta b{font-size:12px;min-height:0;line-height:1.4;margin:5px 0}
+.beProductMeta span{font-size:11px;color:#fff}
+.beProductMeta .beView{
+  display:block;width:auto;margin-top:8px;padding:7px 10px;
+  background:rgba(10,12,12,.55)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.52)!important;font-size:8px;letter-spacing:1.5px;
+}
+.beEmpty{background:rgba(0,0,0,.24);color:#fff;border-color:rgba(255,255,255,.28)}
+@media(max-width:700px){
+ .beShelfWall{padding:34px 5% 50px}
+ .beShelfTitle{align-items:start;flex-direction:column;gap:8px}
+ .beShelfRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:15px 0 43px;margin-bottom:20px}
+ .beShelfRow:after{bottom:20px;height:8px}
+ .beProduct{padding:0 2px!important}
+ .beProduct button.bePhoto{height:clamp(120px,37vw,190px);padding-bottom:10px}
+ .beProductMeta{padding:8px 3px 0}
+ .beProductMeta b{font-size:10px}
+ .beProductMeta small{font-size:7px}
+ .beProductMeta .beView{font-size:7px;padding:7px 8px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -228,9 +301,10 @@ function renderBrandExperience(name){
  let list=products.filter(p=>(p.brand||'').toLowerCase()===name.toLowerCase()&&(!q||`${p.name} ${p.brand} ${p.description||''}`.toLowerCase().includes(q)));
  if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
  const image=cfg.image? `url('${cfg.image}')` : 'none';
- const cards=list.length?list.map(p=>{const src=(p.images||[])[0]||'';return `<article class="beProduct"><button class="bePhoto" type="button" onclick="showProduct('${esc(p.id)}')" aria-label="View ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:'<span style="display:grid;place-items:center;height:100%;color:#777;font-size:10px;letter-spacing:1px">SOLEVA SELECT</span>'}</button><div class="beProductMeta"><small>${esc(p.brand||name)}</small><b>${esc(p.name)}</b><span>${money(p.price)}</span><button class="beView" type="button" onclick="showProduct('${esc(p.id)}')">VIEW DETAILS</button></div></article>`}).join(''):`<div class="beEmpty" style="grid-column:1/-1">No ${esc(name)} products are listed yet.<br>New arrivals will appear here as soon as they are added to SOLEVA.</div>`;
+ const shelfCards=list.length?list.map(p=>{const src=(p.images||[])[0]||'';return `<article class="beProduct"><button class="bePhoto" type="button" onclick="showProduct('${esc(p.id)}')" aria-label="View ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:'<span style="display:grid;place-items:center;height:100%;color:#fff;font-size:10px;letter-spacing:1px">SOLEVA SELECT</span>'}</button><div class="beProductMeta"><small>${esc(p.brand||name)}</small><b>${esc(p.name)}</b><span>${money(p.price)}</span><button class="beView" type="button" onclick="showProduct('${esc(p.id)}')">VIEW DETAILS</button></div></article>`}).join(''):`<div class="beEmpty">No ${esc(name)} products are listed yet.<br>New arrivals will appear here as soon as they are added to SOLEVA.</div>`;
+ const productMarkup=list.length?Array.from({length:Math.ceil(list.length/3)},(_,i)=>`<div class="beShelfRow">${list.slice(i*3,i*3+3).map(p=>{const src=(p.images||[])[0]||'';return `<article class="beProduct"><button class="bePhoto" type="button" onclick="showProduct('${esc(p.id)}')" aria-label="View ${esc(p.name)}">${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:'<span style="display:grid;place-items:center;height:100%;color:#fff;font-size:10px;letter-spacing:1px">SOLEVA SELECT</span>'}</button><div class="beProductMeta"><small>${esc(p.brand||name)}</small><b>${esc(p.name)}</b><span>${money(p.price)}</span><button class="beView" type="button" onclick="showProduct('${esc(p.id)}')">VIEW DETAILS</button></div></article>`}).join('')}</div>`).join(''):`<div class="beShelfRow">${shelfCards}</div>`;
  const root=document.getElementById('brandExperienceContent');
- root.innerHTML=`<div class="brandExperienceTheme ${cfg.className}"><header class="beTop"><button class="beBack" type="button" onclick="closeBrandExperience()">← BACK TO SOLEVA</button><div class="beMark">SOLEVA</div><div class="beBag" onclick="openCart()" role="button" tabindex="0">BAG (<span id="beCartCount">${cart.reduce((a,x)=>a+x.qty,0)}</span>)</div></header><div class="beHero" style="--be-image:${image}"><div class="beHeroCopy" data-brand="${esc(name.toUpperCase())}"><div class="beKicker">${esc(cfg.kicker)}</div><h1>${esc(cfg.headline)}</h1><p>${esc(cfg.copy)}</p></div></div><div class="beShelfWall"><div class="beShelfTitle"><h2>${esc(cfg.tag)}</h2><span>${list.length} STYLES IN THE EDIT</span></div><div class="beProductGrid">${cards}</div></div><footer class="beFooter"><span>SOLEVA — THE ART OF EVERY STEP</span><span>${esc(name.toUpperCase())} / CURATED COLLECTION</span><button class="beBack" type="button" onclick="closeBrandExperience()">BACK TO ALL BRANDS</button></footer></div>`;
+ root.innerHTML=`<div class="brandExperienceTheme ${cfg.className}"><header class="beTop"><button class="beBack" type="button" onclick="closeBrandExperience()">← BACK TO SOLEVA</button><div class="beMark">SOLEVA</div><div class="beBag" onclick="openCart()" role="button" tabindex="0">BAG (<span id="beCartCount">${cart.reduce((a,x)=>a+x.qty,0)}</span>)</div></header><div class="beHero" style="--be-image:${image}"><div class="beHeroCopy" data-brand="${esc(name.toUpperCase())}"><div class="beKicker">${esc(cfg.kicker)}</div><h1>${esc(cfg.headline)}</h1><p>${esc(cfg.copy)}</p></div></div><div class="beShelfWall"><div class="beShelfTitle"><h2>${esc(cfg.tag)}</h2><span>${list.length} STYLES IN THE EDIT</span></div><div class="beProductGrid">${productMarkup}</div></div><footer class="beFooter"><span>SOLEVA — THE ART OF EVERY STEP</span><span>${esc(name.toUpperCase())} / CURATED COLLECTION</span><button class="beBack" type="button" onclick="closeBrandExperience()">BACK TO ALL BRANDS</button></footer></div>`;
 }
 function openBrandExperience(name){brand=name;gender='all';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.gender==='all'));renderBrands();renderBrandExperience(name);const view=document.getElementById('brandExperience');view.classList.remove('hidden');view.scrollTop=0;document.body.style.overflow='hidden';}
 function selectBrand(name){openBrandExperience(name);}
